@@ -1,0 +1,32 @@
+{
+  "encoder": "intfloat/multilingual-e5-base",
+  "prefijo": "query: ",
+  "max_len": 256,
+  "etiquetas": [
+    "Economic",
+    "Capacity_and_resources",
+    "Morality",
+    "Fairness_and_equality",
+    "Legality_Constitutionality_and_jurisprudence",
+    "Policy_prescription_and_evaluation",
+    "Crime_and_punishment",
+    "Security_and_defense",
+    "Health_and_safety",
+    "Quality_of_life",
+    "Cultural_identity",
+    "Public_opinion",
+    "Political",
+    "External_regulation_and_reputation"
+  ],
+  "e5": {
+    "C": 2.0,
+    "umbral": 0.5999999999999999,
+    "entrenamiento": "inglés + todos los idiomas"
+  },
+  "tfidf": {
+    "C": 2.0,
+    "umbral": 0.35,
+    "entrenamiento": "inglés etiquetado"
+  },
+  "nota": "Modelos finales entrenados con todo el conjunto de entrenamiento; C y umbral por validación interna por noticia, sin usar datos de prueba."
+}

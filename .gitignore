@@ -1,0 +1,46 @@
+# ===== Datos de la competencia: NO se redistribuyen =====
+/datos_oficiales/
+/datos_revisados/
+/resultados_pre_revision/
+/explorador/
+/para_laptop_gpu/
+*.zip
+
+# Derivados con texto completo del corpus o embeddings
+**/corpus*.csv
+**/datos_finetune*.csv
+resultados/multilingue/corpus_multi.csv
+resultados/multilingue/solapamientos_candidatos.csv
+*.npy
+
+# Notas internas y material del curso (no son entregables del repo)
+/CLAUDE.md
+/Contexto_Proyecto_PLN_Claude_Code.md
+/Ruta_Cierre_Proyecto_PLN.md
+/docs/
+/Guia Proyectos - PLN-2027.pdf
+/Problema_Seleccionado_PLN.pdf
+/SyllabusAgosto2027-1.pdf
+/iimaslogo.svg
+/logo unam.svg
+
+# Artefactos de compilación de LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+**/build.log
+presentacion/mockup.*
+presentacion/presentacion_avances.*
+
+# Python / sistema
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

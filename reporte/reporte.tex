@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noindentfirst]{babel}
+\usepackage{acl}                  % hoja de estilo oficial de ACL (dos columnas, Times)
+\usepackage{newtxtext,newtxmath}  % tipografía tipo Times, como en ACL
+\usepackage{graphicx,booktabs,microtype}
+\setcitestyle{authoryear}         % citas con formato (Autor, año), como ACL
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+
+% acl.sty escribe "References" a mano en \thebibliography; lo redefinimos en español.
+\makeatletter
+\def\thebibliography#1{\vskip\parskip\vskip\baselineskip\def\baselinestretch{1}%
+\ifx\@currsize\normalsize\@normalsize\else\@currsize\fi\vskip-\parskip\vskip-\baselineskip%
+\section*{Referencias\@mkboth{Referencias}{Referencias}}\list
+ {}{\setlength{\labelwidth}{0pt}\setlength{\leftmargin}{\parindent}\setlength{\itemindent}{-\parindent}%
+    \setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}}%
+ \def\newblock{\hskip .11em plus .33em minus -.07em}%
+ \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=1000\relax}
+\let\endthebibliography=\endlist
+\makeatother
+
+\title{SinGPU at SemEval-2027 Task 9: Palabras que encuadran: un léxico
+interpretable y transferencia translingüe para detectar encuadres en inglés}
+\author{Gustavo Mier Basilio \quad Denzel Gael Cruz Prieto \quad Ashley Yael López Espinoza \\
+  Procesamiento de Lenguaje Natural --- Ciencia de Datos, IIMAS, UNAM}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Abordamos la Subtask~1 de la SemEval 2027 Task~9 (\emph{Framing in Text}) en inglés: clasificar
+cada párrafo de una noticia con cero, uno o varios de 14 encuadres. Partimos de un corpus pequeño (1288 párrafos) y
+estudiamos una pregunta concreta: ¿qué ayuda más a reconocer el fenómeno, una \emph{señal léxica interpretable} o incorporar \emph{datos anotados en otros idiomas} mediante
+transferencia translingüe? Construimos una referencia TF-IDF
+con regresión logística y un \emph{léxico de encuadres} por log-momios con prior de Dirichlet, que extrae de los datos las
+palabras características de cada encuadre y resume la señal en 14 rasgos interpretables. Comparamos con embeddings
+congelados y con una estrategia de \emph{transferencia translingüe}: entrenar con otros idiomas mediante un codificador
+multilingüe y evaluar solo en inglés. Con validación por noticia y el \emph{scorer} oficial, el léxico de 14 rasgos casi iguala a
+TF-IDF y mejora la macro-F1 de las etiquetas raras; añadir datos multilingües da la única mejora estadísticamente firme
+(micro-F1 de 0.350 a 0.384 en inglés; $+0.034$, IC\textsubscript{95} $[0.017,0.051]$). El ajuste fino de un transformador pequeño
+no superó a los embeddings congelados. Entregamos el código, los modelos y un predictor reutilizable.
+\end{abstract}
+
+\section{Introducción}
+El \emph{encuadre} (\emph{framing}) describe cómo un texto resalta ciertos aspectos de un hecho para favorecer una
+interpretación \cite{entman1993}. La SemEval 2027 Task~9 \citep{task} estudia el encuadre en noticias; su Subtask~1 pide, para cada
+párrafo, los encuadres presentes de un conjunto de 14 categorías genéricas derivadas del \emph{Policy Frames Codebook}
+\cite{boydstun,card2015}. Es una tarea de clasificación multietiqueta a nivel de párrafo: un párrafo puede expresar
+varios encuadres o ninguno.
+
+Nuestro trabajo se centra en el inglés. El reto principal es la escasez de datos (1288 párrafos anotados) frente a una
+tarea subjetiva. En lugar de perseguir una puntuación alta con modelos cada vez más grandes, nos preguntamos qué
+estrategias ayudan realmente a reconocer el fenómeno y, a la vez, son explicables. Reconocer un encuadre es, en buena
+medida, reconocer \emph{qué vocabulario y qué aspectos} se ponen en primer plano, lo que motiva un tratamiento léxico e
+interpretable. Formulamos la pregunta:
+
+\begin{quote}\itshape
+En un corpus pequeño, ¿qué ayuda más a detectar encuadres en inglés: una señal léxica interpretable del fenómeno, o la
+transferencia translingüe desde datos anotados en otros idiomas? ¿Y qué nos dice el análisis del léxico y de los errores
+sobre el fenómeno?
+\end{quote}
+
+Contribuciones: (i) una referencia interpretable (TF-IDF + regresión logística) y un \emph{léxico de
+encuadres} por log-momios con prior de Dirichlet \cite{monroe2008} que resume la señal en 14 rasgos; (ii) una estrategia
+de \emph{transferencia translingüe} que aprovecha anotaciones en otros idiomas; (iii) una evaluación por noticia con el
+\emph{scorer} oficial, incluida una prueba pareada; y (iv) un modelo final reutilizable con un predictor de consola.
+
+\section{Corpus y protocolo de evaluación}
+\textbf{Datos.} Usamos las anotaciones oficiales en inglés: el lote inicial \textsc{train-b} (54 noticias, 252 párrafos)
+y el segundo lote de octubre (96 noticias, 1036 párrafos en su versión revisada), en total 1288 párrafos. Cada párrafo
+se obtiene con los \emph{offsets} de carácter sobre el texto crudo sin normalizar. El archivo auxiliar con párrafos está
+normalizado en espacios, por lo que no corresponde carácter a carácter; conservamos siempre el texto de los
+\emph{offsets}, como confirmaron los organizadores.
+
+\textbf{Instancias sin encuadre.} Una lista de encuadres vacía significa ausencia de encuadre (clase \textsc{None}),
+confirmado por los organizadores. Reportamos dos configuraciones: \textbf{A} (los 1288 párrafos, con \textsc{None};
+evaluación principal) y \textbf{B} (los 1030 párrafos con al menos un encuadre; análisis complementario). El conjunto de
+prueba oficial contendrá instancias \textsc{None}, por lo que A es la condición pertinente.
+
+\textbf{Validación.} Empleamos 5 pliegues \emph{por noticia}: ningún párrafo de una noticia aparece en entrenamiento y
+prueba a la vez. Detectamos párrafos idénticos compartidos entre pares de noticias y agrupamos esas noticias para que no
+se repartan entre pliegues. La partición se eligió por equilibrio de etiquetas, tamaño y vacíos, sin mirar ningún
+modelo. Elegimos $C$ y los umbrales con una validación interna de 3 pliegues por noticia dentro de cada entrenamiento; el
+pliegue externo se usa una sola vez. Las predicciones fuera de pliegue se agregan para calcular las métricas.
+
+\textbf{Métricas.} Usamos el \emph{scorer} oficial: micro-F1 (principal) y macro-F1 sobre las 14 etiquetas más
+\textsc{None}. Como en B la clase \textsc{None} no tiene ejemplos, reportamos también \emph{macro14}, la macro-F1 solo de
+las 14 etiquetas. Como referencia inferior, el mejor clasificador trivial alcanza micro-F1 $\approx 0.17$ en~A y
+$\approx 0.20$ en~B.
+
+\textbf{Datos multilingües.} La tarea incluye 7803 párrafos anotados en otros diez idiomas (alemán, francés, italiano,
+polaco, ruso, búlgaro, portugués, etc.), con las mismas 14 etiquetas. Los usamos solo para entrenar; la evaluación es
+siempre en inglés. Antes de usarlos, revisamos con un procedimiento acotado posibles traducciones del inglés: confirmamos
+una sola correspondencia (un artículo en inglés y su versión en búlgaro) y la controlamos excluyéndola del entrenamiento
+cuando su equivalente está en prueba; su efecto es nulo.
+
+\section{Metodología}
+\subsection{Referencia interpretable: TF-IDF}
+Representamos cada párrafo con TF-IDF de palabras y bigramas (frecuencia con escala logarítmica, mínimo dos apariciones)
+y entrenamos una regresión logística por etiqueta con pesos de clase balanceados \cite{scikit}. Es transparente: sus
+coeficientes se leen palabra por palabra.
+
+\subsection{Léxico de encuadres por log-momios}
+Para hacer explícito el fenómeno estimamos, para cada encuadre, qué palabras lo caracterizan frente al resto de párrafos
+mediante la razón de log-momios con prior informativo de Dirichlet \cite{monroe2008}, una técnica clásica de selección de
+rasgos léxicos. Para cada palabra $w$ y encuadre, con conteos en el grupo con el encuadre ($y^{f}_w$) y sin él
+($y^{r}_w$) y prior $\alpha_w$ igual al conteo global,
+\[
+\delta_w=\log\frac{y^{f}_w+\alpha_w}{n^{f}+\alpha_0-y^{f}_w-\alpha_w}-\log\frac{y^{r}_w+\alpha_w}{n^{r}+\alpha_0-y^{r}_w-\alpha_w},
+\]
+con $z_w=\delta_w/\sqrt{\widehat{\sigma}^2(\delta_w)}$. El $z$ ordena las palabras más características. De aquí derivamos,
+por párrafo, \textbf{14 rasgos}: la media del $z$ de sus palabras en cada encuadre. El léxico se reestima solo con el
+entrenamiento de cada pliegue para no filtrar información.
+
+\subsection{Representaciones preentrenadas}
+Como contraste usamos embeddings congelados: \textsc{bge-base-en} y \textsc{mpnet} en inglés \cite{sbert,song2020,bge},
+y \textsc{multilingual-e5-base} para lo multilingüe \cite{e5}. Sobre ellos entrenamos la misma regresión logística: \emph{no} ajustamos el modelo de lenguaje, seguimos usando un
+clasificador lineal sobre rasgos fijos.
+
+\subsection{Transferencia translingüe (estrategia centrada en datos)}
+Con el codificador multilingüe entrenamos con inglés más otros idiomas y evaluamos solo en inglés, con los mismos
+pliegues. Comparamos tres conjuntos de entrenamiento: solo inglés; inglés más el lote de búlgaro y portugués; e inglés
+más todos los idiomas.
+
+\subsection{Ajuste fino (experimento secundario)}
+Por completitud ajustamos un transformador multilingüe pequeño (\textsc{MiniLM}) en una GPU de 4\,GB, congelando su matriz
+de palabras. Lo incluimos como experimento secundario, no como uno de los métodos principales.
+
+\section{Resultados}
+El Cuadro~\ref{tab:main} y la Figura~\ref{fig:comp} resumen la comparación.
+
+\begin{table}[t]\centering\small
+\caption{Micro-F1 y macro-F1 (14 etiquetas) fuera de pliegue. A: 1288 párrafos; B: 1030. El MiniLM se midió sobre la
+versión anterior del corpus y no es directamente comparable en~B.}
+\label{tab:main}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{A}} & \multicolumn{2}{c}{\textbf{B}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Método & micro & macro14 & micro & macro14\\
+\midrule
+Piso trivial            & 0.17 & -- & 0.20 & --\\
+TF-IDF + RL             & 0.295 & 0.246 & 0.347 & 0.292\\
+Léxico (14 rasgos)      & 0.272 & 0.251 & 0.337 & 0.305\\
+TF-IDF + léxico         & 0.269 & 0.247 & 0.341 & 0.307\\
+Emb.\ bge+mpnet         & 0.345 & 0.347 & 0.411 & 0.399\\
+e5, solo inglés         & 0.350 & 0.354 & 0.402 & 0.397\\
+e5, inglés+bg,pt        & 0.360 & 0.366 & 0.423 & 0.409\\
+\textbf{e5, inglés+todo}& \textbf{0.384} & \textbf{0.391} & \textbf{0.446} & \textbf{0.439}\\
+MiniLM (pre-rev.)       & 0.371 & 0.313 & 0.403 & 0.341\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figuras/comparacion_metodos.pdf}
+\caption{Micro-F1 por método en las dos configuraciones.}
+\label{fig:comp}
+\end{figure}
+
+\textbf{El léxico captura el fenómeno de forma compacta.} Las 14 columnas del léxico, solas, alcanzan micro-F1 de 0.272
+(A) y 0.337 (B), cerca de las miles de dimensiones de TF-IDF (0.295 y 0.347), y \emph{superan} su macro14 (0.251 vs
+0.246 en~A; 0.305 vs 0.292 en~B; Figura~\ref{fig:macro}). Es decir, una representación interpretable de 14 números retiene
+casi toda la señal de encuadre y ayuda a las etiquetas raras, porque cada encuadre recibe un rasgo propio. Combinar
+léxico y TF-IDF no mejora el micro-F1 (las dos señales son redundantes) pero mantiene la ventaja en macro. El Cuadro~\ref{tab:lex} muestra las palabras características que extrae el léxico.
+
+\begin{table}[t]\centering\small
+\caption{Palabras más características de algunos encuadres (log-momios; solo interpretación).}
+\label{tab:lex}
+\begin{tabular}{@{}p{2.1cm}p{5.0cm}@{}}
+\toprule
+Encuadre & Palabras características\\
+\midrule
+Economic & billion, economic, costs, pounds, trade, investment, economy\\
+Legality & legal, law, court, filed, justice, supreme, laws\\
+Crime \& pun. & arrested, prison, penalties, sentences, crime, murder\\
+Health \& saf. & polio, health, vaccination, vaccine, deaths, hospitals\\
+Public opin. & public, criticism, rating, protests, respondents, trust\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figuras/macro_lexico.pdf}
+\caption{El léxico mejora la macro-F1 de las etiquetas raras frente a TF-IDF.}
+\label{fig:macro}
+\end{figure}
+
+\textbf{La transferencia translingüe da la única mejora firme.} Pasar de solo inglés a inglés más todos los idiomas sube el
+micro-F1 de 0.350 a 0.384 en~A y de 0.402 a 0.446 en~B (Figura~\ref{fig:multi}), y la mejora crece con la cantidad de
+datos. Una comparación pareada por pliegue con \emph{bootstrap} por noticia (500 remuestreos) confirma la ganancia:
+$+0.034$ en~A (IC\textsubscript{95} $[0.017,0.051]$, 5 de 5 pliegues) y $+0.044$ en~B (IC\textsubscript{95} $[0.028,0.060]$, 5 de 5). Los
+intervalos reflejan solo el remuestreo de noticias sobre las predicciones guardadas, no la variabilidad del
+entrenamiento. No atribuimos la mejora a la diversidad lingüística en sí: también aumentan la cantidad y la variedad de
+fuentes de entrenamiento.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figuras/curva_multilingue.pdf}
+\caption{El micro-F1 en inglés crece con los datos de otros idiomas.}
+\label{fig:multi}
+\end{figure}
+
+\textbf{El ajuste fino no ayudó.} El MiniLM ajustado quedó empatado con los embeddings en~A y por debajo en~B, y claramente
+peor en macro14, porque casi nunca predice las etiquetas raras. Con un corpus pequeño y una GPU limitada, ajustar un
+transformador no superó a un clasificador lineal sobre embeddings congelados.
+
+\section{Análisis de errores y discusión}
+La Figura~\ref{fig:etq} muestra el F1 por encuadre. \emph{Economic} es el más fácil (vocabulario marcado) y
+\emph{Morality} el más difícil (señal difusa, apelaciones a valores sin términos propios). Las etiquetas raras como
+\emph{Cultural\_identity} pasan de F1 nulo con TF-IDF a $\approx 0.28$ con embeddings multilingües. Un patrón claro es la
+\textbf{sobrepredicción} de las etiquetas frecuentes: con un umbral bajo, que maximiza el micro-F1, el modelo
+``apuesta'' por \emph{Political} y \emph{Security\_and\_defense} en casi cualquier párrafo. La
+coincidencia exacta del conjunto de etiquetas por párrafo es baja ($\approx 5$--$6\%$), coherente con una tarea subjetiva:
+observamos que párrafos idénticos repetidos entre noticias reciben a veces etiquetas distintas, lo que acota el techo
+alcanzable.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figuras/confusion_report.pdf}
+\caption{Cuando el gold es la fila, con qué probabilidad el modelo (TF-IDF) también predice la columna (se omite la
+diagonal). Dos columnas dominan: \emph{Political} y \emph{Security}.}
+\label{fig:matrices}
+\end{figure}
+
+La matriz de confusión de la Figura~\ref{fig:matrices} hace visible este patrón: sea cual sea el encuadre verdadero, el
+modelo tiende a añadir \emph{Political} y \emph{Security\_and\_defense} (columnas intensas); cuando el gold es
+\emph{Policy} o \emph{Legality}, predice \emph{Political} en el 0.72 y 0.64 de los casos. Parte de esas confusiones no
+es arbitraria: en el gold, esas etiquetas también \emph{co-ocurren} de verdad (p.\ ej.\ \emph{Public\_opinion} con
+\emph{Political}), lo que acota cuánto de la confusión es error del modelo y cuánto refleja la estructura multietiqueta
+de la tarea.
+
+\textbf{Un caso concreto.} El párrafo \emph{``380 Palestinians arrested by Israel in occupied West Bank since Gaza
+ceasefire''} tiene una sola etiqueta verdadera (\textsc{Legality}), pero TF-IDF predice \textsc{Crime\_and\_punishment},
+\textsc{Security\_and\_defense} y \textsc{Morality}. El léxico explica por qué: la palabra ``arrested'' pesa
+$z=2.7$ hacia \textsc{Crime} y $-0.3$ hacia \textsc{Legality}, de modo que el modelo se apoya en una palabra
+superficial y \textbf{sobrepredice} etiquetas frecuentes (tres por una).
+
+El léxico ayuda a interpretar estos errores: encuadres con vocabulario propio (Economic, Legality, Health) se detectan
+mejor, mientras que los definidos por el tono o el punto de vista (Morality, Cultural\_identity) carecen de palabras
+distintivas estables; además, por el tamaño del corpus, el léxico captura entidades del momento (nombres propios) junto a
+términos genéricos, lo que lo hace frágil fuera de estos datos.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figuras/f1_por_etiqueta.pdf}
+\caption{F1 por encuadre (configuración A), ordenado por frecuencia.}
+\label{fig:etq}
+\end{figure}
+
+\section{Modelo final y reproducibilidad}
+Entrenamos dos modelos con todo el conjunto de entrenamiento, eligiendo $C$ y umbral por validación interna por noticia y
+sin usar datos de prueba: un modelo interpretable (TF-IDF + léxico) y el mejor según la evidencia (e5 multilingüe +
+regresión logística, inglés + todos los idiomas). Guardamos sus componentes y un predictor de consola que recibe un
+párrafo en inglés y devuelve sus encuadres. Todo el \emph{pipeline} (carga, exploración, validación, experimentos) es
+reproducible con los \emph{scripts} y cuadernos del repositorio.
+
+\section{Conclusiones}
+Respondemos la pregunta: con un corpus pequeño, una señal léxica explícita del fenómeno (14 rasgos interpretables) casi
+iguala a TF-IDF y mejora las etiquetas raras, pero \emph{lo que da la única mejora firme es incorporar datos anotados en
+otros idiomas}. El ajuste fino de un transformador no ayudó en nuestras condiciones. La detección de encuadres sigue
+siendo difícil (micro-F1 $\approx 0.38$--0.45), limitada por el tamaño y la subjetividad del corpus más que por la
+elección de arquitectura.
+
+\textbf{Limitaciones.} Resultados medidos con un solo codificador multilingüe y un clasificador lineal; validación con
+5 pliegues y dispersión no despreciable; la decisión multilingüe se tomó tras observar el techo en inglés, por lo que el
+proceso no es una selección independiente; la revisión de traducciones es acotada y no exhaustiva. No usamos un conjunto
+de prueba independiente: cuando se publique el conjunto de desarrollo oficial, repetiremos la evaluación.
+
+\begin{thebibliography}{9}\footnotesize
+\bibitem[Boydstun et al.(2014)]{boydstun} A.~E. Boydstun, D.~Card, J.~H. Gross, P.~Resnik, N.~A. Smith (2014).
+\emph{Tracking the Development of Media Frames}. Policy Frames Codebook.
+\bibitem[Card et al.(2015)]{card2015} D.~Card, A.~E. Boydstun, J.~H. Gross, P.~Resnik, N.~A. Smith (2015). The Media
+Frames Corpus: Annotations of Frames Across Issues. \emph{ACL-IJCNLP}.
+\bibitem[Entman(1993)]{entman1993} R.~M. Entman (1993). Framing: Toward Clarification of a Fractured Paradigm.
+\emph{Journal of Communication}, 43(4).
+\bibitem[Monroe et al.(2008)]{monroe2008} B.~L. Monroe, M.~P. Colaresi, K.~M. Quinn (2008). Fightin' Words: Lexical
+Feature Selection and Evaluation for Identifying the Content of Political Conflict. \emph{Political Analysis}, 16(4).
+\bibitem[Pedregosa et al.(2011)]{scikit} F.~Pedregosa et al. (2011). Scikit-learn: Machine Learning in Python.
+\emph{JMLR}, 12.
+\bibitem[Reimers and Gurevych(2019)]{sbert} N.~Reimers, I.~Gurevych (2019). Sentence-BERT: Sentence Embeddings using
+Siamese BERT-Networks. \emph{EMNLP}.
+\bibitem[Song et al.(2020)]{song2020} K.~Song, X.~Tan, T.~Qin, J.~Lu, T.-Y. Liu (2020). MPNet: Masked and Permuted
+Pre-training for Language Understanding. \emph{NeurIPS}.
+\bibitem[Wang et al.(2024)]{e5} L.~Wang, N.~Yang, X.~Huang, et al. (2024). Multilingual E5 Text Embeddings: A Technical
+Report. arXiv:2402.05672.
+\bibitem[Xiao et al.(2023)]{bge} S.~Xiao, Z.~Liu, P.~Zhang, N.~Muennighoff (2023). C-Pack: Packed Resources for General
+Chinese Embeddings (BGE). arXiv:2309.07597.
+\bibitem[SemEval Task~9 organizers(2027)]{task} SemEval 2027 Task~9 organizers (2027). SemEval 2027 Task~9: Framing in
+Text (cita provisional). \url{https://propaganda.math.unipd.it/semeval2027task9/}
+\end{thebibliography}
+
+\end{document}

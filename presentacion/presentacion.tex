@@ -1,0 +1,616 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usetheme{metropolis}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx,booktabs}
+\usepackage{appendixnumberbeamer}
+
+% --- Paleta coordinada con las figuras del reporte ---
+\definecolor{Petroleo}{HTML}{23575A}   % titulares (verde-petróleo)
+\definecolor{Naranja}{HTML}{E1812C}    % acento / alert
+\definecolor{Tinta}{HTML}{222222}      % texto
+\definecolor{GrisClaro}{HTML}{F3F1EC}  % fondo cálido, no blanco puro
+
+\setbeamercolor{normal text}{fg=Tinta, bg=GrisClaro}
+\setbeamercolor{frametitle}{bg=Petroleo, fg=white}
+\setbeamercolor{title separator}{fg=Naranja}
+\setbeamercolor{progress bar}{fg=Naranja}
+\setbeamercolor{alerted text}{fg=Naranja}
+\setbeamercolor{block title}{bg=Petroleo!12, fg=Petroleo}
+\metroset{numbering=fraction, progressbar=foot, block=fill, sectionpage=none}
+
+% Caja "ficha de método": qué entra / cómo entrena / qué sale / ejemplo
+\newcommand{\ficha}[4]{%
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{¿Qué entra?} #1 \end{block}
+      \begin{block}{¿Cómo se entrena?} #2 \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{¿Qué sale?} #3 \end{block}
+      \begin{block}{Ejemplo real} #4 \end{block}
+    \end{column}
+  \end{columns}}
+
+\title{¿Más palabras o más idiomas?}
+\subtitle{Detección interpretable de encuadres en inglés con poco corpus}
+\author{Equipo \textbf{SinGPU} --- Gustavo Mier Basilio, Denzel Gael Cruz Prieto, Ashley Yael López Espinoza}
+\institute{SemEval-2027 Task~9 · Procesamiento de Lenguaje Natural --- Ciencia de Datos, IIMAS-UNAM}
+\date{Noviembre de 2026}
+\titlegraphic{\hfill\raisebox{0.1cm}{\includegraphics[height=1.35cm]{figuras/logo_unam.pdf}}\hspace{0.5cm}\includegraphics[height=1.55cm]{figuras/logo_iimas.pdf}}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}{Contenido}
+  \tableofcontents
+\end{frame}
+
+% =====================================================================
+\section{Introducción}
+% =====================================================================
+
+\begin{frame}{Una misma noticia se puede contar desde varios ángulos}
+  Imagina una \textbf{huelga de transporte}. La misma noticia puede enmarcarse como:
+  \vspace{0.8em}
+  \begin{itemize}
+    \item \alert{Económico:} ``le cuesta millones al comercio local''.
+    \item \alert{Seguridad:} ``miles de personas varadas, caos en las calles''.
+    \item \alert{Moral:} ``es injusto que unos pocos paralicen la ciudad''.
+    \item \alert{Político:} ``el gobierno fracasó en negociar''.
+  \end{itemize}
+  \vspace{0.6em}
+  \begin{block}{El encuadre (\emph{framing})}
+    No cambia \emph{los hechos}, cambia \emph{cómo los interpretamos}. Vive, sobre todo, en el \alert{vocabulario}.
+  \end{block}
+  \note{Gustavo. Abrir con el ejemplo concreto: el mismo hecho, cuatro marcos. Recalcar que el encuadre
+  está en las palabras que se eligen; por eso un tratamiento léxico tiene sentido.}
+\end{frame}
+
+\begin{frame}{La tarea y nuestra pregunta}
+  \textbf{SemEval 2027 Task~9, Subtask~1:} para cada \alert{párrafo} de una noticia en inglés, decir qué
+  encuadres expresa, de \alert{14 categorías}. Es \textbf{multietiqueta}: varios encuadres o ninguno (clase \textsc{None}).
+  \vspace{0.8em}
+  \begin{block}{Pregunta experimental}
+    Con un corpus \alert{pequeño}, ¿qué ayuda más a detectar encuadres: una \alert{señal léxica interpretable}
+    del fenómeno, o la \alert{transferencia translingüe} desde datos en otros idiomas?
+  \end{block}
+  \vspace{0.4em}
+  Nuestro objetivo es entender y poder \textbf{explicar} el fenómeno, no solo maximizar una cifra.
+  \note{Gustavo. Dejar clara la pregunta: no es ``qué modelo gana'', es ``qué estrategia ayuda
+  y podemos explicar''. Esto justifica todo lo que sigue.}
+\end{frame}
+
+% =====================================================================
+\section{Descripción del corpus}
+% =====================================================================
+
+\begin{frame}{Pocos datos en inglés, muchos en otros idiomas}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item \textbf{Inglés:} \alert{1288 párrafos} (150 noticias). Es lo único con lo que \emph{evaluamos}.
+        \item \textbf{Otros 10 idiomas:} \alert{+7803 párrafos} (alemán, francés, búlgaro\dots). Solo para \emph{entrenar}.
+        \item 14 encuadres de frecuencia \textbf{muy desigual} (de 48 a 219 ejemplos).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Dos formas de contar}
+        \textbf{A:} 1288 con \textsc{None} \\(oficial y principal).\\[0.3em]
+        \textbf{B:} 1030 etiquetados \\(complementaria).
+      \end{block}
+      \footnotesize Lista vacía $=$ clase \textsc{None} (aclarado con los organizadores).
+    \end{column}
+  \end{columns}
+  \note{Gustavo. El cuello de botella es el tamaño en inglés. La idea de usar otros idiomas sale de aquí.
+  Explicar A vs B: A es la correcta porque el examen real tendrá None; B da cifras mayores pero no la presumimos.}
+\end{frame}
+
+\begin{frame}{Los 14 encuadres están muy desbalanceados}
+  \centering
+  \includegraphics[height=0.80\textheight]{figuras/av_distribucion_encuadres.pdf}
+  \note{Denzel. La gráfica clave de ``cómo están los datos'': de 219 (Security) a 48 (Cultural identity). Las
+  etiquetas raras serán difíciles; por eso reportamos macro-F1 y no las descartamos.}
+\end{frame}
+
+\begin{frame}{Multietiqueta, y el titular es un párrafo más}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \centering\includegraphics[width=\linewidth]{figuras/av_etiquetas_por_parrafo.pdf}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \vspace{0.6em}
+      \begin{itemize}
+        \item La mayoría tiene \alert{1 o 2} encuadres; \alert{258} no tienen ninguno (\textsc{None}).
+        \item No es ``elegir 1 de 14'': son \textbf{14 preguntas de sí/no}.
+        \item \textbf{El titular} es el párrafo \texttt{orden 0}: lo tratamos como \alert{una instancia más}, no como metadato.
+        \item \alert{97 de 150} titulares llevan encuadre (es donde más se encuadra).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{Denzel. Dos ideas: (1) multietiqueta con None; (2) cómo manejamos el título: no lo separamos, es un párrafo
+  que además suele llevar encuadre. Responde la pregunta que nos hicieron en avances.}
+\end{frame}
+
+\begin{frame}{¿Cómo se ven las instancias? Ejemplos reales}
+  \footnotesize
+  \textbf{Titular que lleva encuadre}\\
+  \emph{``Mighty and meek bid farewell to Pope Francis''} \hfill $\to$ \textsc{Cultural identity}
+  \vspace{0.4em}\hrule\vspace{0.4em}
+  \textbf{Párrafo con dos encuadres (multietiqueta)}\\
+  \emph{``This is a good mechanism and meaningful progress for criminal justice reform''} \hfill $\to$ \textsc{Policy prescription}, \textsc{Crime \& punishment}
+  \vspace{0.4em}\hrule\vspace{0.4em}
+  \textbf{Párrafo sin encuadre (\textsc{None})}\\
+  \emph{``The main findings of the nationally representative Gallup International Balkan survey are as follows:''} \hfill $\to$ (lista vacía)
+  \vspace{0.4em}\hrule\vspace{0.4em}
+  \textbf{Señal léxica clara}\\
+  \emph{``\dots in health economics, opportunity costs are the key to all of this''} \hfill $\to$ \textsc{Economic}
+  \note{Denzel. Varios ejemplos reales: titular con marco, multietiqueta, None descriptivo, y uno con vocabulario
+  económico claro (conecta con la figura del léxico). Muestra la variedad de la tarea.}
+\end{frame}
+
+\begin{frame}{Diez idiomas, las mismas 14 etiquetas}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \centering\includegraphics[width=\linewidth]{figuras/av_composicion_idiomas.pdf}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \vspace{0.8em}
+      \begin{itemize}
+        \item El inglés se \alert{evalúa}; los demás \alert{solo entrenan}.
+        \item 10 idiomas con las \textbf{mismas 14 etiquetas}: Italiano, Portugués, Polaco, Alemán, Búlgaro, Francés, Ruso, Griego, Georgiano y Español.
+        \item Idea: un codificador \alert{multilingüe} deja que un ejemplo en alemán ayude al inglés.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{Ashley. Presentar el recurso multilingüe: muchos más datos con el mismo esquema de etiquetas. Es el insumo
+  de la transferencia translingüe que veremos después.}
+\end{frame}
+
+\begin{frame}{Problemas en los datos y cómo los resolvimos}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.38\textwidth} p{0.57\textwidth}@{}}
+    \toprule
+    \textbf{Problema detectado} & \textbf{Cómo lo resolvimos} \\
+    \midrule
+    \alert{Clase \textsc{None} ambigua}: ¿lista vacía $=$ sin encuadre o sin anotar? &
+      Lo \textbf{confirmamos con los organizadores}: vacía $=$ \textsc{None}. Evaluamos con la config.\ \textbf{A}. \\
+    \alert{Noticias duplicadas}: 3 pares se repiten. &
+      \textbf{Validación por noticia}: cada noticia entera en un solo pliegue, para que el modelo no la ``vea'' antes del examen. \\
+    \alert{Etiquetas desbalanceadas} (219 vs.\ 48). &
+      Medimos también el desempeño en las etiquetas \textbf{raras} (macro-F1), no solo el global, y \textbf{no las descartamos}. \\
+    \alert{Los datos cambiaron} a mitad del proyecto. &
+      \textbf{Recalculamos todo} sobre la versión revisada, con partición fija nueva. \\
+    \alert{Offsets $\neq$ texto normalizado} (12 párrafos). &
+      Usamos el texto por \textbf{\emph{offsets} sin normalizar} (lo confirmaron los organizadores). \\
+    \bottomrule
+  \end{tabular}
+  \note{Ashley/Denzel. El mensaje: antes de modelar, miramos los datos con cuidado. Lo crítico: None confirmado,
+  validación por noticia por los duplicados, y el desbalance que obliga a mirar macro-F1.}
+\end{frame}
+
+% =====================================================================
+\section{Metodología}
+% =====================================================================
+
+\begin{frame}{Cómo entrenamos y cómo evaluamos (el protocolo)}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{La instancia es el \alert{párrafo}}
+        Cada párrafo es una fila con \textbf{14 columnas 0/1}. El titular también.
+      \end{block}
+      \begin{block}{Multietiqueta $=$ \alert{14 clasificadores binarios}}
+        Uno por encuadre (\emph{one-vs-rest}): cada uno decide ``sí/no''.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{El reparto es \alert{por noticia}}
+        5 pliegues; una noticia entera en un solo bloque. Si no, habría \emph{fuga de información}.
+      \end{block}
+      \begin{block}{Medida}
+        \emph{Scorer} oficial \textbf{micro-F1} (y \textbf{macro-F1} para las etiquetas raras); umbral y parámetros se eligen \textbf{sin tocar el examen}. Vara trivial $\approx\alert{0.17}$.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  \centering\footnotesize \alert{Entrenamos por párrafo; repartimos por noticia.} No es contradicción: la fila es un párrafo, pero las filas se agrupan por su noticia.
+  \note{Gustavo. ESTA responde la observación de avances. Decir las tres cosas despacio: instancia=párrafo,
+  14 binarios, reparto por noticia. La frase de abajo desarma la confusión párrafo vs noticia.}
+\end{frame}
+
+\begin{frame}{¿Contra qué nos comparamos? El baseline}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Piso trivial (lo calculamos nosotros)}
+        Correr el \emph{scorer} con predicciones tontas:
+        \begin{itemize}
+          \item ``todo \textsc{None}'' $\to$ micro \alert{0.17} (A).
+          \item ``las 14 siempre'' $\to$ micro 0.20 (B).
+        \end{itemize}
+        Es la \textbf{vara mínima} a superar.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Baseline oficial del kit}
+        Un \textbf{XLM-RoBERTa} (transformador multilingüe)\dots pero:
+        \begin{itemize}
+          \item viene \alert{sin pesos} (hay que entrenarlo);
+          \item valida \alert{por párrafo} y usa la semilla 42;
+          \item \alert{descarta} los \textsc{None}.
+        \end{itemize}
+        Su cifra no es comparable con la nuestra.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \note{Denzel. Separar las dos cosas que se confunden. El 0.17 es nuestro piso trivial; el baseline oficial existe
+  pero con otro protocolo, por eso no lo usamos como referencia.}
+\end{frame}
+
+\begin{frame}{Cuatro métodos, de lo interpretable a lo potente}
+  Todos comparten el mismo decisor (\textbf{regresión logística}, una por encuadre); cambia la \alert{representación}:
+  \vspace{0.6em}
+  \begin{enumerate}
+    \item \textbf{TF-IDF} + regresión logística --- referencia transparente.
+    \item \textbf{Léxico de encuadres} (log-momios) --- \alert{nuestra aportación}: 14 rasgos interpretables.
+    \item \textbf{Embeddings congelados} (bge, mpnet, e5) --- significado, sin ajustar el modelo.
+    \item \textbf{Transferencia translingüe} (e5) --- entrenar con otros idiomas, evaluar en inglés.
+  \end{enumerate}
+  \note{Denzel. Recalcar que cambiamos la ``forma de ver el texto'', no el clasificador: así la comparación es justa.
+  El 2 es el aporte de clase; el 4 es el que mejor rinde.}
+\end{frame}
+
+\begin{frame}{Método 1--2: TF-IDF y el léxico de encuadres}
+  \ficha
+    {\footnotesize Texto del párrafo como \textbf{bolsa de palabras}. TF-IDF pesa cada palabra por frecuencia y rareza (miles de rasgos).}
+    {\footnotesize \alert{Léxico:} por \textbf{log-momios con prior de Dirichlet} medimos qué palabras distinguen cada encuadre (dentro vs.\ fuera), reestimado \textbf{por pliegue}.}
+    {\footnotesize TF-IDF: miles de rasgos. \alert{Léxico: solo 14} --- uno por encuadre: ``qué tan cargado está el párrafo de su vocabulario''.}
+    {\footnotesize Un párrafo sobre un juicio $\Rightarrow$ número \textbf{alto} en \textsc{Legality}, \textbf{bajo} en \textsc{Health}.}
+  \vspace{0.3em}
+  \centering\footnotesize \textbf{Preprocesamiento (solo clásicos):} minúsculas, \emph{stop words}, tokens de $\geq$3 letras y filtro \texttt{min\_df} --- \alert{reajustado por pliegue}. Los embeddings usan el \textbf{texto crudo}.
+  \note{Denzel. Las dos referencias ``clásicas''. El léxico es el aporte: comprime miles de rasgos a 14 interpretables.
+  Insistir en ``reestimado por pliegue'' = sin trampa. El preprocesamiento es ligero y solo para los clásicos; los
+  embeddings no lo necesitan (texto crudo).}
+\end{frame}
+
+\begin{frame}{Qué palabras caracterizan cada encuadre}
+  Para cada encuadre comparamos cuánto aparece cada palabra \alert{dentro} vs.\ \alert{fuera} (log-momios con prior de Dirichlet):
+  \vspace{0.4em}
+  \begin{center}\small
+  \begin{tabular}{@{}ll@{}}
+  \toprule
+  Encuadre & Palabras más características (reales)\\
+  \midrule
+  Economic & billion, economic, costs, trade, investment\\
+  Legality & legal, law, court, filed, privacy\\
+  Crime \& punishment & arrested, prison, penalties, sentences\\
+  Health \& safety & polio, health, medicines, vaccination, deaths\\
+  Policy prescription & policies, protection, asylum, migration\\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.3em}
+  \footnotesize \textbf{Hallazgo:} el encuadre es en buena parte \alert{léxico} (por eso 14 rasgos casi igualan a miles). Aquí \alert{filtramos los nombres propios} para que se lea el vocabulario de encuadre, pero \alert{los modelos sí usan todo} (Jenin, Trump, Israel\dots): con corpus pequeño, parte de la ``señal de encuadre'' es en realidad \alert{señal de tema} $\Rightarrow$ el modelo puede memorizar entidades.
+  \note{Denzel. Dejar que la tabla hable: las palabras tienen sentido. Mencionar que el prior penaliza lo raro y que,
+  por ser corpus chico, algunos ``top'' son entidades (Jenin, Trump), que no mostramos.}
+\end{frame}
+
+\begin{frame}{El léxico de los 14 encuadres}
+  \centering
+  \includegraphics[height=0.80\textheight]{figuras/lexico_palabras_por_encuadre.pdf}
+  \note{Denzel. La versión completa de la tabla anterior: palabras características de los 14 encuadres (sin nombres
+  propios). Dos lecturas: (1) encuadres con vocabulario propio y nítido (Economic, Legality, Health); (2) encuadres
+  ``de tono'' (Morality, Political) con señal más difusa = más difíciles de aprender. Esto anticipa el análisis de errores.}
+\end{frame}
+
+\begin{frame}{Las mismas palabras, pero sin filtrar (lo que el modelo realmente usa)}
+  \centering
+  \includegraphics[height=0.78\textheight]{figuras/lexico_palabras_reales.pdf}\\[0.1em]
+  {\footnotesize En \textcolor{Naranja}{\textbf{naranja}}, los \textbf{nombres propios} (Jenin, Trump, Modi\dots). \alert{Political}, \alert{Security} y \alert{External} se apoyan casi en puro tema; \alert{Economic}, \alert{Legality} y \alert{Health} sí tienen léxico de encuadre genuino.}
+  \note{Denzel. Honestidad: esta es la figura real, sin curar. El modelo usa TODO. Donde hay mucho naranja, el
+  ``encuadre'' es en buena parte de qué trata la noticia, no cómo está enmarcada. Por eso los datos multilingües ayudan:
+  diluyen las entidades. Es la evidencia visual del punto de las conclusiones.}
+\end{frame}
+
+\begin{frame}{Caja de cristal: por qué predijo ``Security''}
+  \centering
+  \includegraphics[height=0.72\textheight]{figuras/fig_explicacion_local.pdf}\\[0.2em]
+  {\footnotesize Párrafo real: \emph{``Britain and France try again to tackle English Channel migrant crossings.''}\; El rasgo \textbf{Security} se enciende (0.97) y el resto queda abajo: \alert{se puede leer la razón de cada predicción}, rasgo por rasgo. De paso se ve el encuadre en acción: la migración \emph{enmarcada} como seguridad.}
+  \note{Denzel. Interpretabilidad en acción: para un párrafo concreto vemos qué rasgos se activan. No es caja negra:
+  la predicción tiene una explicación legible. Ejemplo real, sin filtrar por tema: un titular de migración que el léxico
+  lee como Security --- justo el fenómeno del encuadre.}
+\end{frame}
+
+\begin{frame}{El modelo se explica a sí mismo}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \centering\includegraphics[height=0.76\textheight]{figuras/fig_pesos_lr.pdf}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \vspace{0.8em}
+      Como la regresión logística es \alert{lineal}, podemos \textbf{leer sus pesos} directamente.
+      \vspace{0.6em}
+      \begin{block}{Lo que aprendió}
+        La diagonal domina: cada rasgo pesa sobre \alert{su propia} etiqueta. En \textbf{14 de 14}, el rasgo propio es el de mayor peso.
+      \end{block}
+      \footnotesize Es lo opuesto a una caja negra: el modelo entero se puede auditar.
+    \end{column}
+  \end{columns}
+  \note{Denzel. El modelo completo es auditable. Diagonal roja = aprendió lo esperado (rasgo Economic -> etiqueta
+  Economic). 14/14 diagonales son el máximo de su fila. No hay nada escondido.}
+\end{frame}
+
+\begin{frame}{¿Por qué regresión logística? Probamos otros clasificadores}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Por qué LR}
+        Lineal e \alert{interpretable} (se leen los pesos), va bien con pocos datos y alta dimensión, y \textbf{aísla el efecto de la representación}.
+      \end{block}
+      \footnotesize Mismo protocolo por noticia y misma rejilla para todos. (Con embeddings confirmamos lo mismo más adelante.)
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \centering\small
+      \textbf{Sobre TF-IDF (config A)}\\[0.3em]
+      \begin{tabular}{@{}lc@{}}
+      \toprule
+      Clasificador & micro / macro14\\
+      \midrule
+      \alert{Reg.\ logística} & \alert{0.295 / 0.246}\\
+      SVM lineal & 0.270 / 0.163\\
+      Random Forest & 0.269 / 0.171\\
+      Complement NB & 0.240 / 0.215\\
+      \bottomrule
+      \end{tabular}\\[0.5em]
+      \footnotesize La \alert{regresión logística gana}; su ventaja es \textbf{mayor en macro} (etiquetas raras).
+    \end{column}
+  \end{columns}
+  \note{Ashley. Sobre TF-IDF, LR es el mejor en micro y macro. La elegimos por interpretable Y porque además rinde
+  más. Los otros colapsan en las raras. Con embeddings confirmamos lo mismo en la lámina de después del método 3.}
+\end{frame}
+
+\begin{frame}{Método 3: embeddings \alert{congelados}}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{¿Qué significa ``congelado''?}
+        El transformador \alert{no aprende nada} de nuestros datos. Solo \textbf{traduce} cada párrafo a un vector fijo (p.\ ej.\ 768 números) que captura \emph{significado}, no solo palabras.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Cómo lo hacemos}
+        \begin{enumerate}
+          \item Pasar cada párrafo por el modelo \alert{una vez} $\to$ vector.
+          \item \textbf{Guardar} los vectores (no hay que recalcular).
+          \item Entrenar las \textbf{14 regresiones} sobre esos vectores.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.2em}
+  {\footnotesize \textbf{¿Qué modelos?} \texttt{bge-base} y \texttt{all-mpnet-base-v2}: codificadores de oración en inglés, preentrenados en \textbf{millones de pares de texto}. \textbf{¿Por qué estos?} de los mejores de \alert{uso libre}, corren en CPU y son \textbf{complementarios} (los concatenamos).}
+  \note{Ashley. La clave: congelado = extractor de rasgos, no se entrena. Por eso es barato. El salto vs TF-IDF es
+  que entiende significado (``juicio''$\approx$``tribunal'') aunque no compartan palabra. Qué son: sentence-transformers
+  entrenados para similitud semántica; por qué: fuertes, gratis, CPU, y se complementan al concatenarlos.}
+\end{frame}
+
+\begin{frame}{Con embeddings, la misma conclusión: LR gana}
+  \centering\small
+  \textbf{Sobre embeddings bge+mpnet (config A)}\\[0.4em]
+  \begin{tabular}{@{}lc@{}}
+  \toprule
+  Clasificador & micro / macro14\\
+  \midrule
+  \alert{Reg.\ logística} & \alert{0.358 / 0.358}\\
+  SVM lineal & 0.337 / 0.273\\
+  Random Forest & 0.298 / 0.212\\
+  \bottomrule
+  \end{tabular}\\[0.6em]
+  \footnotesize También aquí la \alert{regresión logística gana}, y la diferencia en \textbf{macro} es grande: SVM y Random Forest \emph{colapsan} en las etiquetas raras (predicen $<1$ etiqueta por párrafo, frente a $\sim$2.2 de la LR).
+  \note{Ashley. Cerramos la pregunta del clasificador: con embeddings, mismo veredicto que con TF-IDF. LR no solo es
+  interpretable, también rinde más. Los otros se vuelven conservadores y abandonan las etiquetas raras.}
+\end{frame}
+
+\begin{frame}{Método 4: transferencia translingüe (cómo funciona)}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{La idea}
+        El modelo \alert{\texttt{multilingual-e5-base}} mapea \textbf{cualquier idioma al mismo espacio}: un párrafo en alemán cae \emph{cerca} de uno en inglés que habla de lo mismo.
+      \end{block}
+      \begin{block}{El entrenamiento}
+        Entrenamos las 14 regresiones con \alert{inglés + los otros 10 idiomas} ($+7803$ párrafos), y \textbf{evaluamos solo en inglés}.
+      \end{block}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \vspace{0.4em}
+      \begin{itemize}
+        \item No traducimos nada: el modelo ya ``habla'' los 11 idiomas.
+        \item Un ejemplo búlgaro de \textsc{Legality} \alert{enseña} al inglés.
+        \item Es nuestra forma de \textbf{compensar el corpus pequeño}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.1em}
+  {\footnotesize \textbf{¿Qué es e5?} un codificador de oración \textbf{multilingüe} (preentrenado en $\sim$100 idiomas). \textbf{¿Por qué este?} es el que coloca \alert{todos los idiomas en un mismo espacio}; con un modelo solo-inglés o con word2vec por idioma, la transferencia \textbf{no existiría}.}
+  \note{Ashley. El ``cómo'' del método estrella. Mismo espacio vectorial = un idioma ayuda a otro sin traducir.
+  Entrenar con todos, evaluar en inglés. Qué es: e5 multilingüe; por qué: es el único que comparte espacio entre
+  idiomas, que es justo lo que la transferencia necesita. En resultados veremos cuánto ayuda.}
+\end{frame}
+
+\begin{frame}{Por qué transferir funciona: el vecino está en otro idioma}
+  \footnotesize
+  Para un párrafo en inglés, su \alert{vecino más cercano} en todo el corpus multilingüe cae en \textbf{otro idioma} y comparte el encuadre:
+  \vspace{0.5em}
+  \begin{block}{\textsc{Political} --- similitud coseno 0.85}
+    \textbf{EN:} \emph{``Liz Truss elected UK's new PM, faces tough job amid huge mess''}\\[0.2em]
+    \textbf{Vecino en ruso} (traducido): \emph{``Liz Truss, nueva líder del Partido Conservador y futura primera ministra''}
+  \end{block}
+  \begin{block}{\textsc{Health} --- similitud coseno 0.85}
+    \textbf{EN:} \emph{``\dots\ The Story That Must Be Told About The `Covid' Vaccine In New Zealand''}\\[0.2em]
+    \textbf{Vecino en alemán} (traducido): \emph{``Médicos neozelandeses piden a la policía investigar muertes tras las vacunas de COVID''}
+  \end{block}
+  \note{Ashley. Abrimos la caja negra del multilingüe: el vecino más cercano de un párrafo inglés está en ruso o
+  alemán y comparte encuadre. Por eso entrenar con otros idiomas ayuda al inglés. Nota honesta por si preguntan:
+  globalmente los idiomas se separan, pero los pares emparejados por significado quedan cerca --- que es lo que usa el clasificador.}
+\end{frame}
+
+\begin{frame}{El modelo ganador (e5) también se puede explicar}
+  \footnotesize
+  e5 es menos transparente que el léxico, pero una predicción se explica por sus \alert{vecinos}: los párrafos de entrenamiento más cercanos en su espacio.
+  \vspace{0.4em}
+  \begin{block}{Párrafo consultado --- predicho \textsc{Security}}
+    \emph{``Multiple accusations have already been lobbed at the Kremlin amid ever-growing hostilities over its illegal invasion of Ukraine.''}
+  \end{block}
+  \begin{block}{Sus vecinos más cercanos (todos \textsc{Security})}
+    \begin{itemize}
+      \item sim 0.86 --- \emph{``Kyiv also recently broke through Russian defenses\dots\ and has repeatedly hit Moscow.''}
+      \item sim 0.85 --- \emph{``Ukrainian forces have also slammed Russian-occupied Crimea\dots''}
+      \item sim 0.85 --- \emph{``\dots\ an effort to bring the war home to everyday Russian people\dots''}
+    \end{itemize}
+  \end{block}
+  \centering El modelo predice \textsc{Security} porque \alert{su vecindario es Security}: ni el modelo opaco es una caja totalmente negra.
+  \note{Ashley. Cerramos la interpretabilidad: incluso el modelo ganador y opaco se explica por vecinos. Se puede
+  justificar una predicción mostrando los ejemplos de entrenamiento más parecidos.}
+\end{frame}
+
+% =====================================================================
+\section{Resultados}
+% =====================================================================
+
+\begin{frame}{Todos superan la vara trivial; lo multilingüe gana}
+  \centering
+  \includegraphics[height=0.78\textheight]{figuras/comparacion_metodos.pdf}
+  \note{Ashley. Leer la figura: todas las barras por encima de 0.17. El léxico casi alcanza a TF-IDF; los embeddings
+  suben; e5 con todos los idiomas es el mejor. Lo comparamos de forma justa.}
+\end{frame}
+
+\begin{frame}{La transferencia translingüe es la única mejora firme}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figuras/curva_multilingue.pdf}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \vspace{0.4em}
+      Entrenar con \alert{otros idiomas} y evaluar solo en inglés:
+      \[ 0.350 \;\longrightarrow\; \alert{0.384} \]
+      \begin{itemize}
+        \item Crece con la cantidad de datos.
+        \item Prueba pareada por noticia: \alert{+0.034} (IC\textsubscript{95} 0.017--0.051), \textbf{5/5} pliegues.
+      \end{itemize}
+      \begin{block}{La idea}
+        Lo que ayuda son \alert{más datos}, no un modelo más grande: el encuadre es \alert{consistente entre idiomas}.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \note{Ashley. El resultado principal. La única mejora que resiste una prueba estadística. Señalar la curva que
+  sube y el intervalo que no cruza el cero. Insistir: más datos, no modelo más grande.}
+\end{frame}
+
+\begin{frame}{Qué encuadres se aprenden y cuáles no}
+  \centering
+  \includegraphics[height=0.78\textheight]{figuras/f1_por_etiqueta.pdf}
+  \note{Ashley. No todas las etiquetas son iguales: las de vocabulario propio (Economic, Legality, Security) se
+  aprenden; las de tono o poco frecuentes (Morality, Cultural identity) casi no. Esto conecta con el desbalance
+  y con el análisis de errores que viene.}
+\end{frame}
+
+% =====================================================================
+\section{Hallazgos y análisis de errores}
+% =====================================================================
+
+\begin{frame}{Dónde falla: sobrepredicción y subjetividad}
+  \begin{block}{Un error real (el ejemplo que venimos siguiendo)}
+    \emph{``380 Palestinians arrested by Israel in occupied West Bank\dots''}\\[0.3em]
+    Verdad: \textsc{Legality} \quad$\to$\quad Predicho: \textsc{Crime}, \textsc{Security}, \textsc{Morality}
+  \end{block}
+  \vspace{0.3em}
+  \begin{itemize}
+    \item \textbf{¿Cómo lo sabemos?} La palabra ``arrested'' pesa \alert{$z=2.7$ hacia Crime} y $-0.3$ hacia Legality en nuestro léxico: por eso el modelo se fue a Crime y \alert{sobrepredijo} (3 por 1).
+    \item \textbf{Fáciles:} con vocabulario propio (Economic, Legality). \textbf{Difíciles:} de tono (Morality, Cultural).
+    \item Coincidencia exacta baja ($\approx 5$--$6\%$): la propia anotación es \alert{subjetiva}.
+  \end{itemize}
+  \note{Ashley. El ejemplo real muestra todo: sobrepredicción, apoyo en palabras superficiales y lo subjetivo
+  de la tarea (un humano dudaría entre Legality y Crime).}
+\end{frame}
+
+\begin{frame}{El modelo abusa de las etiquetas frecuentes}
+  \centering
+  \includegraphics[height=0.70\textheight]{figuras/sobreprediccion_tfidf.pdf}\\[0.2em]
+  {\footnotesize \textbf{Observamos} que TF-IDF predice de más las etiquetas comunes (Political, Security) $\Rightarrow$ \textbf{lo interpretamos} como que capta el \alert{tema}, no el ángulo. Los embeddings suavizan el patrón.}
+  \note{Ashley. La gráfica detrás del ``3 por 1'': TF-IDF predice las etiquetas frecuentes muchas más veces de las
+  que aparecen, y apenas toca las raras. Patrón de error central; los embeddings lo suavizan. Decir el ``observamos
+  -> interpretamos'' en voz alta.}
+\end{frame}
+
+\begin{frame}{Lo que el modelo no puede: distinguir ``sin encuadre''}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Observamos}
+        La clase \textsc{None} casi no se detecta: de $\sim$260 párrafos sin encuadre, el modelo acierta pocos (precisión \alert{0.29}, exhaustividad \alert{0.20}).
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Lo interpretamos como}
+        Un párrafo \emph{sin} encuadre se \alert{parece textualmente} a uno que sí lo tiene: no hay una ``marca de ausencia'' que aprender.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.4em}
+  \centering\footnotesize Importa porque el \textbf{examen oficial sí tendrá} párrafos \textsc{None}: es un límite real, no un detalle.
+  \note{Denzel. Hallazgo: el modelo no sabe decir ``aquí no hay encuadre''. Conecta con por qué la config A
+  (con None) es más dura y más realista que la B.}
+\end{frame}
+
+% =====================================================================
+\section{Conclusiones}
+% =====================================================================
+
+\begin{frame}{Conclusiones}
+  \begin{itemize}
+    \item Un \alert{léxico explícito} del fenómeno (14 rasgos) casi iguala a TF-IDF y mejora las etiquetas raras: compacto e interpretable.
+    \item La \alert{única mejora firme} es incorporar datos anotados en \alert{otros idiomas}.
+    \item El límite es el \textbf{tamaño y la subjetividad del corpus}, no la arquitectura.
+    \item \textbf{Tema vs.\ encuadre:} con corpus chico, parte de lo que el modelo aprende es \alert{de qué trata} la noticia (nombres propios, lugares), no \alert{cómo está enmarcada}; incorporar \alert{datos multilingües} ayuda a diluir esa confusión.
+  \end{itemize}
+  \vspace{0.5em}
+  \footnotesize\textbf{Limitaciones:} un solo codificador multilingüe; 5 pliegues con dispersión; la idea multilingüe
+  surgió tras ver el techo en inglés; sin conjunto de prueba independiente todavía.
+  \note{Ashley. Cerrar con las 4 ideas, y reconocer las limitaciones con claridad.}
+\end{frame}
+
+\begin{frame}{Un modelo que funciona}
+  Entrenamos el método final con todos los datos (sin tocar prueba) y lo guardamos. Hay un \textbf{predictor de consola}:
+  \vspace{0.8em}
+  \begin{block}{\texttt{python predecir.py ``A court ruled the detention law unconstitutional\dots''}}
+    $\rightarrow$ \textsc{Legality} \quad \textsc{Crime\_and\_punishment}
+  \end{block}
+  \vspace{1em}
+  \begin{center}\Large ¿Preguntas? \quad \textcolor{Naranja}{\textbf{Gracias.}}\end{center}
+  \note{Ashley. El modelo es utilizable. Si hay proyector, correr el ejemplo en vivo o mostrar captura.}
+\end{frame}
+
+% =====================================================================
+\appendix
+% =====================================================================
+
+\begin{frame}{Apéndice · Léxico: el estadístico}
+  Para palabra $w$ y encuadre $g$, log-momios con prior de Dirichlet (Monroe et al., 2008):
+  \[ \delta_w^{(g)} = \log\frac{y_{wg}+\alpha_w}{n_g+\alpha_0-y_{wg}-\alpha_w} - \log\frac{y_{w\neg g}+\alpha_w}{n_{\neg g}+\alpha_0-y_{w\neg g}-\alpha_w} \]
+  \[ z_w^{(g)} = \delta_w^{(g)} \Big/ \sqrt{\tfrac{1}{y_{wg}+\alpha_w}+\tfrac{1}{y_{w\neg g}+\alpha_w}} \]
+  El prior $\alpha$ es el conteo global del corpus: \textbf{castiga a las palabras raras}. El rasgo del párrafo es la
+  \textbf{media de $z$} de sus palabras presentes, por encuadre.
+  \note{Si preguntan la fórmula exacta. El z grande = característica y con evidencia suficiente.}
+\end{frame}
+
+\begin{frame}{Apéndice · Protocolo e hiperparámetros}
+  \begin{itemize}
+    \item Pliegues externos: 5 por noticia (semilla de partición 1196, corpus revisado).
+    \item Validación interna: 3 pliegues por noticia; elige $C$ de la regresión y el \textbf{umbral} global por micro-F1.
+    \item Semilla del equipo 2718 (distinta de 42); \texttt{class\_weight=balanced}.
+    \item \emph{Scorer} oficial del kit (micro y macro con \textsc{None}); macro14 sobre las 14 etiquetas.
+  \end{itemize}
+  \note{Detalles de reproducibilidad si los piden.}
+\end{frame}
+
+\end{document}

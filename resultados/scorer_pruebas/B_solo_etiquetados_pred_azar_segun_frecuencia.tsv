@@ -1,0 +1,1041 @@
+EN_M_TRAIN_1.txt	0	76	Morality	Security_and_defense	Political
+EN_M_TRAIN_1.txt	80	410	Economic	Policy_prescription_and_evaluation
+EN_M_TRAIN_1.txt	414	941
+EN_M_TRAIN_1.txt	1050	1410	Health_and_safety	Political
+EN_M_TRAIN_1.txt	1799	2093	Morality	Policy_prescription_and_evaluation
+EN_M_TRAIN_1.txt	2097	2291	Health_and_safety
+EN_M_TRAIN_1.txt	2295	2571
+EN_M_TRAIN_1.txt	3267	3555
+EN_M_TRAIN_10.txt	0	72	Capacity_and_resources	Policy_prescription_and_evaluation
+EN_M_TRAIN_10.txt	76	344	Economic	Policy_prescription_and_evaluation	Health_and_safety	External_regulation_and_reputation
+EN_M_TRAIN_10.txt	348	578	Security_and_defense	Cultural_identity
+EN_M_TRAIN_10.txt	582	803	Security_and_defense	Political
+EN_M_TRAIN_10.txt	807	1076	Capacity_and_resources	Policy_prescription_and_evaluation
+EN_M_TRAIN_10.txt	1143	1376	Policy_prescription_and_evaluation
+EN_M_TRAIN_10.txt	1629	1753
+EN_M_TRAIN_10.txt	1999	2328	Economic
+EN_M_TRAIN_10.txt	2580	2726
+EN_M_TRAIN_10.txt	2730	3015	Crime_and_punishment	Political
+EN_M_TRAIN_10.txt	3019	3389	Morality	Crime_and_punishment	Security_and_defense	External_regulation_and_reputation
+EN_M_TRAIN_10.txt	3393	3652	Crime_and_punishment
+EN_M_TRAIN_10.txt	3656	3906	External_regulation_and_reputation
+EN_M_TRAIN_10.txt	4277	4495	Security_and_defense	Health_and_safety	Political
+EN_M_TRAIN_10.txt	4499	4608	Morality	Crime_and_punishment
+EN_M_TRAIN_10.txt	4612	4817	Quality_of_life
+EN_M_TRAIN_11.txt	0	68	Capacity_and_resources	Cultural_identity
+EN_M_TRAIN_11.txt	388	556	Economic	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_11.txt	1200	1618	Economic
+EN_M_TRAIN_11.txt	1997	2698	Security_and_defense	Political
+EN_M_TRAIN_11.txt	2702	3198	Fairness_and_equality	Policy_prescription_and_evaluation	Health_and_safety
+EN_M_TRAIN_12.txt	74	651	Capacity_and_resources	Policy_prescription_and_evaluation
+EN_M_TRAIN_12.txt	1125	1452	Policy_prescription_and_evaluation	Health_and_safety	Political
+EN_M_TRAIN_12.txt	1995	2263	Economic	Capacity_and_resources	Health_and_safety
+EN_M_TRAIN_12.txt	2622	3056	Capacity_and_resources
+EN_M_TRAIN_12.txt	3782	4150	Security_and_defense	Quality_of_life
+EN_M_TRAIN_13.txt	0	67	Health_and_safety
+EN_M_TRAIN_13.txt	71	426	Morality	Crime_and_punishment
+EN_M_TRAIN_13.txt	916	1133
+EN_M_TRAIN_13.txt	2117	2388	Security_and_defense
+EN_M_TRAIN_13.txt	3096	3789	Legality_Constitutionality_and_jurisprudence	Political
+EN_M_TRAIN_14.txt	0	92	Political
+EN_M_TRAIN_14.txt	96	452	Capacity_and_resources	Public_opinion
+EN_M_TRAIN_14.txt	1124	1544	Capacity_and_resources	Cultural_identity	Political
+EN_M_TRAIN_15.txt	56	742	Quality_of_life	Political
+EN_M_TRAIN_15.txt	746	1124	Capacity_and_resources	Crime_and_punishment	Security_and_defense
+EN_M_TRAIN_15.txt	1128	1385
+EN_M_TRAIN_15.txt	1939	2294	Security_and_defense	Health_and_safety
+EN_M_TRAIN_16.txt	0	69
+EN_M_TRAIN_16.txt	73	346	Security_and_defense	External_regulation_and_reputation
+EN_M_TRAIN_16.txt	350	611	Political
+EN_M_TRAIN_16.txt	991	1386	Fairness_and_equality	Quality_of_life
+EN_M_TRAIN_17.txt	0	77	Public_opinion
+EN_M_TRAIN_17.txt	81	635	Morality
+EN_M_TRAIN_17.txt	639	1000	Health_and_safety	Quality_of_life
+EN_M_TRAIN_17.txt	1004	1504
+EN_M_TRAIN_18.txt	66	587
+EN_M_TRAIN_18.txt	591	926	Public_opinion
+EN_M_TRAIN_18.txt	1268	1654	Political
+EN_M_TRAIN_19.txt	72	444	Crime_and_punishment
+EN_M_TRAIN_19.txt	448	1044	Policy_prescription_and_evaluation	Health_and_safety	Cultural_identity	Public_opinion
+EN_M_TRAIN_19.txt	1048	1420	Quality_of_life
+EN_M_TRAIN_19.txt	1424	2131
+EN_M_TRAIN_19.txt	2647	3021
+EN_M_TRAIN_19.txt	3025	3477	Quality_of_life	Public_opinion	Political
+EN_M_TRAIN_2.txt	0	63	Morality	Policy_prescription_and_evaluation	Public_opinion	Political
+EN_M_TRAIN_2.txt	67	196	Political	External_regulation_and_reputation
+EN_M_TRAIN_2.txt	417	542	Cultural_identity
+EN_M_TRAIN_2.txt	546	877	Capacity_and_resources
+EN_M_TRAIN_2.txt	1248	1287
+EN_M_TRAIN_2.txt	1291	1662
+EN_M_TRAIN_2.txt	1666	2019	External_regulation_and_reputation
+EN_M_TRAIN_2.txt	2023	2300	Crime_and_punishment
+EN_M_TRAIN_2.txt	2304	2657	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_20.txt	0	86	Political	External_regulation_and_reputation
+EN_M_TRAIN_20.txt	90	819
+EN_M_TRAIN_20.txt	823	1105	Security_and_defense	Health_and_safety
+EN_M_TRAIN_20.txt	1109	1509	Capacity_and_resources	Health_and_safety	External_regulation_and_reputation
+EN_M_TRAIN_21.txt	919	1310	Capacity_and_resources	Political
+EN_M_TRAIN_21.txt	1314	2086	Morality	Political
+EN_M_TRAIN_21.txt	2873	3090	Fairness_and_equality	Security_and_defense
+EN_M_TRAIN_22.txt	499	1050	Security_and_defense
+EN_M_TRAIN_22.txt	1506	1951	Policy_prescription_and_evaluation	Crime_and_punishment
+EN_M_TRAIN_22.txt	1955	2455
+EN_M_TRAIN_23.txt	369	829	External_regulation_and_reputation
+EN_M_TRAIN_23.txt	833	1157
+EN_M_TRAIN_23.txt	1538	1845	Capacity_and_resources
+EN_M_TRAIN_23.txt	2572	3110	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment	Security_and_defense	Quality_of_life	Political
+EN_M_TRAIN_23.txt	4611	5114	Policy_prescription_and_evaluation	Political
+EN_M_TRAIN_23.txt	5118	5454
+EN_M_TRAIN_24.txt	471	793
+EN_M_TRAIN_24.txt	797	1145
+EN_M_TRAIN_24.txt	1149	1444	Capacity_and_resources
+EN_M_TRAIN_24.txt	1448	1715	Political
+EN_M_TRAIN_25.txt	45	542
+EN_M_TRAIN_25.txt	1209	2547
+EN_M_TRAIN_25.txt	2551	3286	Crime_and_punishment
+EN_M_TRAIN_25.txt	3290	4160
+EN_M_TRAIN_25.txt	5351	5923	Morality
+EN_M_TRAIN_25.txt	6111	6457	External_regulation_and_reputation
+EN_M_TRAIN_26.txt	525	811
+EN_M_TRAIN_26.txt	815	990	Policy_prescription_and_evaluation	Security_and_defense	Public_opinion
+EN_M_TRAIN_26.txt	1403	1790	Quality_of_life
+EN_M_TRAIN_27.txt	0	67	Morality
+EN_M_TRAIN_27.txt	71	563
+EN_M_TRAIN_27.txt	567	1142	Economic
+EN_M_TRAIN_27.txt	1539	2289	Economic
+EN_M_TRAIN_27.txt	2293	2698	Security_and_defense	Quality_of_life
+EN_M_TRAIN_27.txt	2702	2999	Economic	Quality_of_life
+EN_M_TRAIN_27.txt	3003	3532	Security_and_defense	External_regulation_and_reputation
+EN_M_TRAIN_28.txt	0	93	Capacity_and_resources	Security_and_defense	Cultural_identity
+EN_M_TRAIN_28.txt	97	708	Economic	Quality_of_life
+EN_M_TRAIN_28.txt	712	1040
+EN_M_TRAIN_28.txt	1815	2189	Economic	Political	External_regulation_and_reputation
+EN_M_TRAIN_28.txt	2193	2623
+EN_M_TRAIN_28.txt	2931	3228	Legality_Constitutionality_and_jurisprudence	Security_and_defense	Political
+EN_M_TRAIN_28.txt	3232	3858	Policy_prescription_and_evaluation	Crime_and_punishment	Political
+EN_M_TRAIN_28.txt	4701	5010	Political
+EN_M_TRAIN_28.txt	5014	5706
+EN_M_TRAIN_29.txt	75	459
+EN_M_TRAIN_29.txt	463	946	Security_and_defense
+EN_M_TRAIN_29.txt	1156	1418	Economic
+EN_M_TRAIN_29.txt	1701	2219	Economic
+EN_M_TRAIN_29.txt	2654	3201
+EN_M_TRAIN_3.txt	0	62	Economic	Legality_Constitutionality_and_jurisprudence	Health_and_safety	Quality_of_life
+EN_M_TRAIN_3.txt	66	213	Morality	Health_and_safety
+EN_M_TRAIN_3.txt	217	446	Economic	Policy_prescription_and_evaluation
+EN_M_TRAIN_3.txt	450	643	Crime_and_punishment
+EN_M_TRAIN_3.txt	821	1013	Security_and_defense	Political
+EN_M_TRAIN_3.txt	1017	1245	Cultural_identity
+EN_M_TRAIN_3.txt	1249	1520	Political
+EN_M_TRAIN_3.txt	2484	2621
+EN_M_TRAIN_3.txt	2625	2664	Economic
+EN_M_TRAIN_3.txt	2668	3136	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_3.txt	3140	3285	Policy_prescription_and_evaluation
+EN_M_TRAIN_3.txt	3289	3691	Health_and_safety
+EN_M_TRAIN_3.txt	3715	3972	Quality_of_life
+EN_M_TRAIN_3.txt	4334	4605	Capacity_and_resources	Fairness_and_equality	Security_and_defense	Quality_of_life	Political
+EN_M_TRAIN_3.txt	4609	4719
+EN_M_TRAIN_3.txt	4723	4927	Crime_and_punishment
+EN_M_TRAIN_30.txt	535	743	Economic	Security_and_defense
+EN_M_TRAIN_30.txt	747	1009	Economic	Crime_and_punishment	Security_and_defense	Health_and_safety	External_regulation_and_reputation
+EN_M_TRAIN_30.txt	1013	1384	Morality	Crime_and_punishment
+EN_M_TRAIN_30.txt	1388	2057
+EN_M_TRAIN_30.txt	2371	2658	Health_and_safety
+EN_M_TRAIN_30.txt	2662	3024	Crime_and_punishment
+EN_M_TRAIN_31.txt	0	69	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+EN_M_TRAIN_31.txt	73	512	Morality	Fairness_and_equality	Crime_and_punishment	Health_and_safety
+EN_M_TRAIN_31.txt	516	852	Capacity_and_resources
+EN_M_TRAIN_31.txt	856	1177	Policy_prescription_and_evaluation
+EN_M_TRAIN_31.txt	1181	1468	Security_and_defense
+EN_M_TRAIN_31.txt	1472	1733	Policy_prescription_and_evaluation	Health_and_safety
+EN_M_TRAIN_31.txt	1993	2297	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_31.txt	2301	2408	Security_and_defense	Quality_of_life	Political
+EN_M_TRAIN_31.txt	2412	2694	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_31.txt	2885	3315	Economic
+EN_M_TRAIN_31.txt	3319	3795	Crime_and_punishment
+EN_M_TRAIN_31.txt	4072	4455	Political
+EN_M_TRAIN_31.txt	4459	4785	Political
+EN_M_TRAIN_32.txt	0	67	Health_and_safety	Quality_of_life	Political
+EN_M_TRAIN_32.txt	575	1241	Fairness_and_equality
+EN_M_TRAIN_32.txt	1245	1596	Health_and_safety	Public_opinion
+EN_M_TRAIN_33.txt	0	55	Economic	Cultural_identity
+EN_M_TRAIN_33.txt	59	510	Security_and_defense	Public_opinion
+EN_M_TRAIN_33.txt	1019	1449	Crime_and_punishment
+EN_M_TRAIN_33.txt	1832	1970	Cultural_identity
+EN_M_TRAIN_33.txt	2594	2894	Legality_Constitutionality_and_jurisprudence	Health_and_safety
+EN_M_TRAIN_34.txt	66	342
+EN_M_TRAIN_34.txt	641	887	Morality	Cultural_identity
+EN_M_TRAIN_34.txt	1085	1702	Health_and_safety	Cultural_identity
+EN_M_TRAIN_35.txt	60	691	External_regulation_and_reputation
+EN_M_TRAIN_35.txt	695	989	Capacity_and_resources	Policy_prescription_and_evaluation	Political
+EN_M_TRAIN_35.txt	1308	1830	Health_and_safety
+EN_M_TRAIN_35.txt	1834	2178	Economic	Political
+EN_M_TRAIN_35.txt	2410	3292	Security_and_defense	Health_and_safety	Quality_of_life
+EN_M_TRAIN_36.txt	88	850	Economic	Morality	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_36.txt	854	1478	Legality_Constitutionality_and_jurisprudence	Crime_and_punishment
+EN_M_TRAIN_36.txt	1482	2186	Morality	Crime_and_punishment	Health_and_safety	Political
+EN_M_TRAIN_36.txt	2190	2662	Morality	Crime_and_punishment
+EN_M_TRAIN_36.txt	2666	3065	External_regulation_and_reputation
+EN_M_TRAIN_36.txt	3069	3506	Morality
+EN_M_TRAIN_36.txt	4074	4400	Morality	Security_and_defense	External_regulation_and_reputation
+EN_M_TRAIN_36.txt	4404	4768	Security_and_defense
+EN_M_TRAIN_36.txt	4772	5381	Quality_of_life	Political
+EN_M_TRAIN_36.txt	5840	6132	Health_and_safety
+EN_M_TRAIN_37.txt	50	928	External_regulation_and_reputation
+EN_M_TRAIN_37.txt	1153	1515	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_37.txt	1857	2183	Fairness_and_equality
+EN_M_TRAIN_37.txt	2187	2501
+EN_M_TRAIN_37.txt	2505	2885
+EN_M_TRAIN_38.txt	0	98
+EN_M_TRAIN_38.txt	102	1163	Political
+EN_M_TRAIN_38.txt	1167	1891	Security_and_defense	Health_and_safety
+EN_M_TRAIN_38.txt	1895	2465	Fairness_and_equality
+EN_M_TRAIN_38.txt	2469	3192	Morality	Security_and_defense
+EN_M_TRAIN_38.txt	3196	4097	Policy_prescription_and_evaluation	Quality_of_life
+EN_M_TRAIN_39.txt	52	414	Public_opinion
+EN_M_TRAIN_39.txt	418	784
+EN_M_TRAIN_39.txt	788	1165	Economic	Political
+EN_M_TRAIN_39.txt	1169	1508
+EN_M_TRAIN_39.txt	1512	1851	Health_and_safety
+EN_M_TRAIN_39.txt	1855	2142	Capacity_and_resources	Crime_and_punishment	Political
+EN_M_TRAIN_39.txt	2146	2317	Fairness_and_equality	Security_and_defense
+EN_M_TRAIN_4.txt	0	69	Policy_prescription_and_evaluation
+EN_M_TRAIN_4.txt	73	204	Security_and_defense
+EN_M_TRAIN_4.txt	208	520	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation
+EN_M_TRAIN_4.txt	524	692	Economic
+EN_M_TRAIN_4.txt	696	1332	Economic
+EN_M_TRAIN_4.txt	1351	1769	Health_and_safety	Political
+EN_M_TRAIN_4.txt	1773	2144
+EN_M_TRAIN_4.txt	2148	2304	Security_and_defense	Health_and_safety
+EN_M_TRAIN_4.txt	2615	2952	Fairness_and_equality	Public_opinion
+EN_M_TRAIN_4.txt	2956	3279	Policy_prescription_and_evaluation
+EN_M_TRAIN_4.txt	3283	3527	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_40.txt	0	51	Security_and_defense
+EN_M_TRAIN_40.txt	55	419	Economic	Capacity_and_resources
+EN_M_TRAIN_40.txt	423	713	Capacity_and_resources	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation
+EN_M_TRAIN_40.txt	717	1104
+EN_M_TRAIN_40.txt	1108	1485	Legality_Constitutionality_and_jurisprudence	Public_opinion	Political
+EN_M_TRAIN_40.txt	1489	1752	External_regulation_and_reputation
+EN_M_TRAIN_40.txt	1756	2046	Quality_of_life	Public_opinion
+EN_M_TRAIN_40.txt	2050	2437	Crime_and_punishment	Quality_of_life
+EN_M_TRAIN_41.txt	0	42	Morality
+EN_M_TRAIN_41.txt	46	526
+EN_M_TRAIN_41.txt	530	1270	Legality_Constitutionality_and_jurisprudence	Political
+EN_M_TRAIN_41.txt	1274	1630	Capacity_and_resources	Policy_prescription_and_evaluation	Political
+EN_M_TRAIN_42.txt	0	80	Crime_and_punishment	Security_and_defense	Health_and_safety
+EN_M_TRAIN_42.txt	84	604	Health_and_safety
+EN_M_TRAIN_42.txt	608	867	Security_and_defense
+EN_M_TRAIN_42.txt	1242	1711
+EN_M_TRAIN_43.txt	0	76	Capacity_and_resources
+EN_M_TRAIN_43.txt	80	705	Security_and_defense	Political
+EN_M_TRAIN_43.txt	1243	1955	Capacity_and_resources	Morality
+EN_M_TRAIN_43.txt	1959	2362	Economic	Policy_prescription_and_evaluation	Security_and_defense
+EN_M_TRAIN_44.txt	0	28	Security_and_defense
+EN_M_TRAIN_44.txt	32	512	Policy_prescription_and_evaluation	Health_and_safety
+EN_M_TRAIN_44.txt	516	1134
+EN_M_TRAIN_44.txt	1138	2290	Security_and_defense
+EN_M_TRAIN_44.txt	2693	3413
+EN_M_TRAIN_44.txt	3417	4185	External_regulation_and_reputation
+EN_M_TRAIN_44.txt	4189	5229	Crime_and_punishment
+EN_M_TRAIN_44.txt	5233	5845	Crime_and_punishment
+EN_M_TRAIN_44.txt	5849	6387	Policy_prescription_and_evaluation	Crime_and_punishment	External_regulation_and_reputation
+EN_M_TRAIN_44.txt	6391	7010	Fairness_and_equality	External_regulation_and_reputation
+EN_M_TRAIN_44.txt	7014	7840
+EN_M_TRAIN_44.txt	7844	8342
+EN_M_TRAIN_44.txt	8346	8873	Legality_Constitutionality_and_jurisprudence	External_regulation_and_reputation
+EN_M_TRAIN_45.txt	0	35	Security_and_defense	Health_and_safety
+EN_M_TRAIN_45.txt	39	471	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Quality_of_life	Political
+EN_M_TRAIN_45.txt	475	727	Security_and_defense
+EN_M_TRAIN_45.txt	1027	1292	Health_and_safety	Political
+EN_M_TRAIN_45.txt	1575	1984	Crime_and_punishment	Security_and_defense	Quality_of_life	External_regulation_and_reputation
+EN_M_TRAIN_45.txt	1988	2516	Economic
+EN_M_TRAIN_45.txt	2520	2839	Economic	Morality	External_regulation_and_reputation
+EN_M_TRAIN_46.txt	20	695	Economic	Political
+EN_M_TRAIN_46.txt	699	1212	Security_and_defense	Public_opinion	Political
+EN_M_TRAIN_46.txt	1216	1909	Morality	Legality_Constitutionality_and_jurisprudence	Political
+EN_M_TRAIN_46.txt	2526	3031
+EN_M_TRAIN_46.txt	3035	3689	Security_and_defense
+EN_M_TRAIN_46.txt	3693	4499
+EN_M_TRAIN_47.txt	79	724
+EN_M_TRAIN_47.txt	728	962
+EN_M_TRAIN_47.txt	966	1268	Economic
+EN_M_TRAIN_47.txt	1272	1515	Security_and_defense
+EN_M_TRAIN_47.txt	1519	1920	Quality_of_life
+EN_M_TRAIN_47.txt	1924	2241	Capacity_and_resources
+EN_M_TRAIN_47.txt	2245	2497
+EN_M_TRAIN_47.txt	2501	2845	Economic
+EN_M_TRAIN_47.txt	2849	3083	Morality	Security_and_defense
+EN_M_TRAIN_47.txt	3087	3275
+EN_M_TRAIN_47.txt	3279	3448	Economic	Morality
+EN_M_TRAIN_47.txt	3452	3600	Health_and_safety	Public_opinion	Political
+EN_M_TRAIN_47.txt	3719	3909	Economic	Policy_prescription_and_evaluation	Health_and_safety	Political
+EN_M_TRAIN_47.txt	3913	4268
+EN_M_TRAIN_47.txt	4272	4518	Policy_prescription_and_evaluation	Political	External_regulation_and_reputation
+EN_M_TRAIN_47.txt	4522	4748	Economic	Morality	Security_and_defense
+EN_M_TRAIN_48.txt	0	93	Capacity_and_resources
+EN_M_TRAIN_48.txt	97	789	Crime_and_punishment
+EN_M_TRAIN_48.txt	1003	1496	Crime_and_punishment	Security_and_defense
+EN_M_TRAIN_48.txt	2325	2562	Security_and_defense
+EN_M_TRAIN_48.txt	2928	3516	Political	External_regulation_and_reputation
+EN_M_TRAIN_48.txt	3874	4127	Morality	Security_and_defense
+EN_M_TRAIN_48.txt	4131	4449	Security_and_defense	Health_and_safety
+EN_M_TRAIN_48.txt	4757	5312	Morality	Political
+EN_M_TRAIN_49.txt	0	49	Economic
+EN_M_TRAIN_49.txt	53	419	Security_and_defense
+EN_M_TRAIN_49.txt	423	647	Security_and_defense	Political
+EN_M_TRAIN_49.txt	651	1017	Capacity_and_resources	Policy_prescription_and_evaluation	Security_and_defense	Political
+EN_M_TRAIN_49.txt	1021	1152	Economic	Security_and_defense	Health_and_safety
+EN_M_TRAIN_5.txt	0	81	Legality_Constitutionality_and_jurisprudence	Public_opinion
+EN_M_TRAIN_5.txt	85	250	Health_and_safety
+EN_M_TRAIN_5.txt	254	555	Economic	Crime_and_punishment	Security_and_defense
+EN_M_TRAIN_5.txt	882	1054	Policy_prescription_and_evaluation	Crime_and_punishment	Quality_of_life
+EN_M_TRAIN_5.txt	1058	1217	Security_and_defense	Health_and_safety	Quality_of_life
+EN_M_TRAIN_5.txt	1221	1529	Morality	Legality_Constitutionality_and_jurisprudence	External_regulation_and_reputation
+EN_M_TRAIN_5.txt	1533	1858	Economic	Crime_and_punishment	Public_opinion
+EN_M_TRAIN_5.txt	1862	2023	Morality	Security_and_defense
+EN_M_TRAIN_5.txt	2027	2361	Political
+EN_M_TRAIN_5.txt	2365	2583	Policy_prescription_and_evaluation
+EN_M_TRAIN_5.txt	2587	2777	Health_and_safety
+EN_M_TRAIN_5.txt	3233	3538	External_regulation_and_reputation
+EN_M_TRAIN_5.txt	3542	3936	Capacity_and_resources
+EN_M_TRAIN_5.txt	3940	4157	Policy_prescription_and_evaluation	Political
+EN_M_TRAIN_5.txt	4161	4502	Health_and_safety	Public_opinion
+EN_M_TRAIN_5.txt	4506	4877
+EN_M_TRAIN_5.txt	4881	5087	Security_and_defense
+EN_M_TRAIN_5.txt	5091	5311	Quality_of_life	External_regulation_and_reputation
+EN_M_TRAIN_5.txt	5315	5663	Capacity_and_resources
+EN_M_TRAIN_5.txt	5667	5856
+EN_M_TRAIN_5.txt	5860	6161	Health_and_safety
+EN_M_TRAIN_5.txt	6165	6352	Crime_and_punishment
+EN_M_TRAIN_5.txt	6356	6551	Economic	Quality_of_life
+EN_M_TRAIN_5.txt	6555	6689	Fairness_and_equality	Security_and_defense	Political
+EN_M_TRAIN_5.txt	6811	7244
+EN_M_TRAIN_50.txt	0	82	Economic	Capacity_and_resources
+EN_M_TRAIN_50.txt	86	209	Crime_and_punishment	Security_and_defense
+EN_M_TRAIN_50.txt	213	931
+EN_M_TRAIN_50.txt	935	1529	Crime_and_punishment	Political
+EN_M_TRAIN_50.txt	1533	2026	Economic	Crime_and_punishment	Political
+EN_M_TRAIN_50.txt	2030	2417	Policy_prescription_and_evaluation	External_regulation_and_reputation
+EN_M_TRAIN_50.txt	2421	2719	Economic	Morality
+EN_M_TRAIN_50.txt	2723	2955
+EN_M_TRAIN_50.txt	3667	3895	Security_and_defense	Political
+EN_M_TRAIN_50.txt	3899	4509	Crime_and_punishment	Health_and_safety
+EN_M_TRAIN_50.txt	5367	5637	Security_and_defense
+EN_M_TRAIN_50.txt	5641	6021	Health_and_safety
+EN_M_TRAIN_50.txt	6025	6407
+EN_M_TRAIN_51.txt	80	322
+EN_M_TRAIN_51.txt	326	607	Economic	External_regulation_and_reputation
+EN_M_TRAIN_51.txt	611	841	Fairness_and_equality	Health_and_safety
+EN_M_TRAIN_51.txt	845	1059	Health_and_safety	Cultural_identity
+EN_M_TRAIN_51.txt	1063	1431	Political
+EN_M_TRAIN_51.txt	1435	1821	Policy_prescription_and_evaluation	Political
+EN_M_TRAIN_51.txt	1825	2260	Capacity_and_resources	Security_and_defense
+EN_M_TRAIN_51.txt	2264	2493	Security_and_defense	External_regulation_and_reputation
+EN_M_TRAIN_51.txt	3197	3389	Security_and_defense	Quality_of_life
+EN_M_TRAIN_51.txt	3393	3594	Health_and_safety
+EN_M_TRAIN_51.txt	3598	4246	Political
+EN_M_TRAIN_52.txt	55	630	Policy_prescription_and_evaluation
+EN_M_TRAIN_52.txt	634	1073
+EN_M_TRAIN_52.txt	1407	1592	Security_and_defense	External_regulation_and_reputation
+EN_M_TRAIN_52.txt	1596	1975	Crime_and_punishment	Cultural_identity
+EN_M_TRAIN_52.txt	1979	2406	Economic	Fairness_and_equality
+EN_M_TRAIN_52.txt	2410	2615	Morality	Health_and_safety	Public_opinion
+EN_M_TRAIN_52.txt	3390	3760	Economic	Morality	Political
+EN_M_TRAIN_52.txt	3764	4298	Political
+EN_M_TRAIN_52.txt	4302	4882	Economic
+EN_M_TRAIN_53.txt	0	95	Security_and_defense
+EN_M_TRAIN_53.txt	99	806	Capacity_and_resources	Crime_and_punishment	Security_and_defense
+EN_M_TRAIN_53.txt	810	1239
+EN_M_TRAIN_53.txt	1243	1867
+EN_M_TRAIN_53.txt	1871	2200
+EN_M_TRAIN_53.txt	2204	2479	Fairness_and_equality	Security_and_defense
+EN_M_TRAIN_53.txt	2483	3127	External_regulation_and_reputation
+EN_M_TRAIN_54.txt	56	652	Morality	External_regulation_and_reputation
+EN_M_TRAIN_54.txt	656	1141	Morality	Quality_of_life
+EN_M_TRAIN_54.txt	1145	1465	Economic	Capacity_and_resources	Security_and_defense
+EN_M_TRAIN_54.txt	1469	1673	Fairness_and_equality	Policy_prescription_and_evaluation	Crime_and_punishment
+EN_M_TRAIN_54.txt	1677	2027
+EN_M_TRAIN_54.txt	2031	2316	Morality	Policy_prescription_and_evaluation	Security_and_defense
+EN_M_TRAIN_55.txt	55	441	Security_and_defense
+EN_M_TRAIN_55.txt	445	968
+EN_M_TRAIN_55.txt	1261	1702	Quality_of_life	External_regulation_and_reputation
+EN_M_TRAIN_55.txt	1706	2405
+EN_M_TRAIN_56.txt	98	708	Economic	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_56.txt	712	1107	Policy_prescription_and_evaluation	Quality_of_life
+EN_M_TRAIN_56.txt	1111	1513
+EN_M_TRAIN_56.txt	1517	1998	Capacity_and_resources	Fairness_and_equality	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Health_and_safety	Public_opinion
+EN_M_TRAIN_56.txt	2002	2384	External_regulation_and_reputation
+EN_M_TRAIN_57.txt	45	516	Fairness_and_equality	Quality_of_life
+EN_M_TRAIN_57.txt	520	759	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_57.txt	763	1156	Economic	Morality	Health_and_safety	Political
+EN_M_TRAIN_57.txt	1515	2072	Security_and_defense	Public_opinion
+EN_M_TRAIN_58.txt	73	323	Capacity_and_resources	Policy_prescription_and_evaluation	Crime_and_punishment	Security_and_defense
+EN_M_TRAIN_58.txt	327	863	Health_and_safety
+EN_M_TRAIN_58.txt	867	1076	Security_and_defense
+EN_M_TRAIN_58.txt	1080	1639	Quality_of_life	Political
+EN_M_TRAIN_58.txt	1643	2060	Policy_prescription_and_evaluation	Crime_and_punishment	Security_and_defense
+EN_M_TRAIN_58.txt	2064	2338	Legality_Constitutionality_and_jurisprudence	Political
+EN_M_TRAIN_58.txt	2342	2972
+EN_M_TRAIN_58.txt	2976	3515	Security_and_defense
+EN_M_TRAIN_58.txt	3519	3884
+EN_M_TRAIN_58.txt	3888	4382	Security_and_defense	Health_and_safety	Quality_of_life	External_regulation_and_reputation
+EN_M_TRAIN_58.txt	4386	4804
+EN_M_TRAIN_58.txt	4808	5254	Security_and_defense	Health_and_safety
+EN_M_TRAIN_58.txt	5258	5698	Political
+EN_M_TRAIN_58.txt	6163	6373	Policy_prescription_and_evaluation	Health_and_safety
+EN_M_TRAIN_58.txt	6377	6993	Health_and_safety	Cultural_identity	Political
+EN_M_TRAIN_59.txt	58	651	Economic	Quality_of_life
+EN_M_TRAIN_59.txt	655	997	Political
+EN_M_TRAIN_59.txt	1001	1984
+EN_M_TRAIN_59.txt	2400	2990	Health_and_safety
+EN_M_TRAIN_6.txt	0	71	Security_and_defense	Quality_of_life
+EN_M_TRAIN_6.txt	75	241	Security_and_defense	Health_and_safety	Political
+EN_M_TRAIN_6.txt	245	522	Policy_prescription_and_evaluation	Health_and_safety
+EN_M_TRAIN_6.txt	993	1125	Economic	Security_and_defense
+EN_M_TRAIN_6.txt	1129	1464
+EN_M_TRAIN_6.txt	1545	1746	Policy_prescription_and_evaluation	Security_and_defense	Quality_of_life
+EN_M_TRAIN_6.txt	1794	2265	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_6.txt	2269	2484
+EN_M_TRAIN_6.txt	2488	2713	Economic	Policy_prescription_and_evaluation
+EN_M_TRAIN_6.txt	2717	3220	Security_and_defense	Quality_of_life
+EN_M_TRAIN_60.txt	76	563	Political
+EN_M_TRAIN_60.txt	567	954	Capacity_and_resources	Morality
+EN_M_TRAIN_60.txt	1208	1647	Economic
+EN_M_TRAIN_61.txt	58	489	Policy_prescription_and_evaluation
+EN_M_TRAIN_61.txt	493	787	Quality_of_life	Political
+EN_M_TRAIN_61.txt	1142	1378	Crime_and_punishment	Quality_of_life
+EN_M_TRAIN_61.txt	1382	1682
+EN_M_TRAIN_61.txt	1686	2084
+EN_M_TRAIN_61.txt	2088	2629	Health_and_safety
+EN_M_TRAIN_62.txt	66	553	Economic
+EN_M_TRAIN_62.txt	557	1053	Quality_of_life
+EN_M_TRAIN_62.txt	1449	2109	Morality
+EN_M_TRAIN_62.txt	2113	2507	Economic	External_regulation_and_reputation
+EN_M_TRAIN_62.txt	2511	3136	Security_and_defense
+EN_M_TRAIN_63.txt	75	639	Quality_of_life
+EN_M_TRAIN_63.txt	643	960	Security_and_defense	Health_and_safety
+EN_M_TRAIN_63.txt	964	1248
+EN_M_TRAIN_63.txt	1638	2218	Legality_Constitutionality_and_jurisprudence	Security_and_defense
+EN_M_TRAIN_63.txt	2222	2544	Capacity_and_resources	Crime_and_punishment
+EN_M_TRAIN_64.txt	45	640
+EN_M_TRAIN_64.txt	644	1150	Crime_and_punishment
+EN_M_TRAIN_64.txt	1154	1399	Economic	Quality_of_life	Political
+EN_M_TRAIN_64.txt	1403	1664	Capacity_and_resources	Political
+EN_M_TRAIN_64.txt	2136	2530	Security_and_defense
+EN_M_TRAIN_64.txt	2534	2905	Security_and_defense	External_regulation_and_reputation
+EN_M_TRAIN_64.txt	3519	3829	Health_and_safety	Quality_of_life
+EN_M_TRAIN_64.txt	4204	4489
+EN_M_TRAIN_64.txt	4493	4999	Security_and_defense
+EN_M_TRAIN_64.txt	5003	5234	Policy_prescription_and_evaluation
+EN_M_TRAIN_65.txt	73	558	Crime_and_punishment	External_regulation_and_reputation
+EN_M_TRAIN_65.txt	562	900	Political
+EN_M_TRAIN_65.txt	904	1240	Public_opinion	Political
+EN_M_TRAIN_65.txt	1244	1488	Security_and_defense
+EN_M_TRAIN_65.txt	1492	1858	Economic
+EN_M_TRAIN_65.txt	2103	2610	Policy_prescription_and_evaluation
+EN_M_TRAIN_65.txt	2614	2966	Health_and_safety	Quality_of_life	External_regulation_and_reputation
+EN_M_TRAIN_65.txt	2970	3162	Security_and_defense	External_regulation_and_reputation
+EN_M_TRAIN_65.txt	3166	3752	Morality
+EN_M_TRAIN_65.txt	3756	4108	Public_opinion
+EN_M_TRAIN_65.txt	4491	4837
+EN_M_TRAIN_65.txt	4841	5018	Economic	Quality_of_life
+EN_M_TRAIN_66.txt	54	919	Policy_prescription_and_evaluation	External_regulation_and_reputation
+EN_M_TRAIN_66.txt	923	1281
+EN_M_TRAIN_66.txt	1285	1551	Economic	Morality
+EN_M_TRAIN_66.txt	1555	1897	Fairness_and_equality	Security_and_defense
+EN_M_TRAIN_66.txt	1901	2349
+EN_M_TRAIN_66.txt	2353	2834	Fairness_and_equality	External_regulation_and_reputation
+EN_M_TRAIN_66.txt	2838	3115	External_regulation_and_reputation
+EN_M_TRAIN_66.txt	3119	3559	Quality_of_life
+EN_M_TRAIN_66.txt	3563	3934	Policy_prescription_and_evaluation	Security_and_defense	Public_opinion	Political
+EN_M_TRAIN_66.txt	3938	4276	Crime_and_punishment	Health_and_safety
+EN_M_TRAIN_67.txt	47	512	Policy_prescription_and_evaluation	Quality_of_life	Political
+EN_M_TRAIN_67.txt	516	918	Crime_and_punishment
+EN_M_TRAIN_67.txt	922	1256	Security_and_defense	Public_opinion
+EN_M_TRAIN_67.txt	1260	1601	Legality_Constitutionality_and_jurisprudence	Political
+EN_M_TRAIN_67.txt	1605	2026	Policy_prescription_and_evaluation	Security_and_defense
+EN_M_TRAIN_68.txt	105	555	Public_opinion
+EN_M_TRAIN_68.txt	559	1022	External_regulation_and_reputation
+EN_M_TRAIN_68.txt	1279	1573	External_regulation_and_reputation
+EN_M_TRAIN_68.txt	1577	2053	Legality_Constitutionality_and_jurisprudence	Health_and_safety	Quality_of_life
+EN_M_TRAIN_68.txt	2057	2590	Legality_Constitutionality_and_jurisprudence	Security_and_defense
+EN_M_TRAIN_69.txt	0	88
+EN_M_TRAIN_69.txt	92	555	Political
+EN_M_TRAIN_69.txt	559	1353	Security_and_defense	Political
+EN_M_TRAIN_69.txt	1357	2537
+EN_M_TRAIN_69.txt	2541	3635
+EN_M_TRAIN_69.txt	3639	4392	External_regulation_and_reputation
+EN_M_TRAIN_7.txt	0	44
+EN_M_TRAIN_7.txt	48	439	Economic
+EN_M_TRAIN_7.txt	443	740	Public_opinion
+EN_M_TRAIN_7.txt	744	806
+EN_M_TRAIN_7.txt	810	1040	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_7.txt	1044	1404	Capacity_and_resources	Health_and_safety	Public_opinion
+EN_M_TRAIN_7.txt	1408	1546
+EN_M_TRAIN_7.txt	1550	1695	Legality_Constitutionality_and_jurisprudence	Political
+EN_M_TRAIN_7.txt	1699	1926	Economic	Cultural_identity
+EN_M_TRAIN_7.txt	1930	2385	Crime_and_punishment
+EN_M_TRAIN_7.txt	2389	2938	Capacity_and_resources	Policy_prescription_and_evaluation
+EN_M_TRAIN_7.txt	2942	3206	Capacity_and_resources	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_7.txt	3210	3624
+EN_M_TRAIN_7.txt	3843	4093	Political
+EN_M_TRAIN_7.txt	4097	4309	Fairness_and_equality	Legality_Constitutionality_and_jurisprudence	Health_and_safety	Public_opinion
+EN_M_TRAIN_7.txt	4313	4350	Capacity_and_resources	Policy_prescription_and_evaluation	Health_and_safety	Political
+EN_M_TRAIN_7.txt	4354	4505	Capacity_and_resources	External_regulation_and_reputation
+EN_M_TRAIN_7.txt	4509	4831	Capacity_and_resources	Quality_of_life	Public_opinion	Political
+EN_M_TRAIN_7.txt	4835	5100	Economic
+EN_M_TRAIN_7.txt	5104	5364	Morality	Policy_prescription_and_evaluation	Security_and_defense
+EN_M_TRAIN_7.txt	5534	5807	Economic
+EN_M_TRAIN_7.txt	5811	6035
+EN_M_TRAIN_7.txt	6039	6085	Quality_of_life	Political
+EN_M_TRAIN_7.txt	6089	6448	Health_and_safety
+EN_M_TRAIN_7.txt	6452	6585	Quality_of_life	Political
+EN_M_TRAIN_7.txt	6589	6793
+EN_M_TRAIN_70.txt	56	462	Political
+EN_M_TRAIN_70.txt	928	1221	Economic
+EN_M_TRAIN_70.txt	1225	1621	Health_and_safety	External_regulation_and_reputation
+EN_M_TRAIN_70.txt	1625	2093	Public_opinion	Political
+EN_M_TRAIN_71.txt	0	47	Economic	Morality
+EN_M_TRAIN_71.txt	51	627	Crime_and_punishment	Health_and_safety
+EN_M_TRAIN_71.txt	631	889
+EN_M_TRAIN_71.txt	893	1482
+EN_M_TRAIN_71.txt	1486	1717
+EN_M_TRAIN_71.txt	2008	2428
+EN_M_TRAIN_71.txt	2432	2807	Morality
+EN_M_TRAIN_72.txt	56	864
+EN_M_TRAIN_72.txt	868	1084	Capacity_and_resources
+EN_M_TRAIN_72.txt	1088	1450	Quality_of_life
+EN_M_TRAIN_72.txt	1454	1788	Capacity_and_resources	Political
+EN_M_TRAIN_72.txt	1792	2118
+EN_M_TRAIN_72.txt	2440	2820	Health_and_safety
+EN_M_TRAIN_73.txt	72	657	Economic	Quality_of_life	Cultural_identity
+EN_M_TRAIN_73.txt	661	892	Fairness_and_equality	Policy_prescription_and_evaluation	External_regulation_and_reputation
+EN_M_TRAIN_73.txt	896	1146	Political
+EN_M_TRAIN_73.txt	1981	2459
+EN_M_TRAIN_73.txt	2463	2747
+EN_M_TRAIN_74.txt	0	70	Economic	Political
+EN_M_TRAIN_74.txt	74	733	Crime_and_punishment
+EN_M_TRAIN_74.txt	737	1298	Policy_prescription_and_evaluation	Quality_of_life
+EN_M_TRAIN_74.txt	1302	1753	Economic	Morality
+EN_M_TRAIN_74.txt	2525	2787	Security_and_defense
+EN_M_TRAIN_74.txt	2791	3176
+EN_M_TRAIN_74.txt	3180	3681	Health_and_safety
+EN_M_TRAIN_74.txt	3685	4193	Morality
+EN_M_TRAIN_75.txt	57	931
+EN_M_TRAIN_75.txt	935	1255	Security_and_defense
+EN_M_TRAIN_75.txt	1259	1753	Quality_of_life
+EN_M_TRAIN_75.txt	1757	2322	Political
+EN_M_TRAIN_75.txt	2326	2723	Morality	External_regulation_and_reputation
+EN_M_TRAIN_76.txt	61	956	Capacity_and_resources	Health_and_safety	Public_opinion
+EN_M_TRAIN_76.txt	960	1579	Morality	Policy_prescription_and_evaluation	External_regulation_and_reputation
+EN_M_TRAIN_76.txt	1583	2016	Morality	Quality_of_life	Political
+EN_M_TRAIN_76.txt	2020	2615	Capacity_and_resources	Crime_and_punishment
+EN_M_TRAIN_76.txt	2619	2974	Morality
+EN_M_TRAIN_76.txt	2978	3830
+EN_M_TRAIN_77.txt	81	422	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation
+EN_M_TRAIN_77.txt	426	1080	Morality	Political
+EN_M_TRAIN_77.txt	1084	1503	Economic	Health_and_safety	Cultural_identity
+EN_M_TRAIN_77.txt	2119	2533	Capacity_and_resources	Security_and_defense
+EN_M_TRAIN_77.txt	2882	3248	Legality_Constitutionality_and_jurisprudence	Health_and_safety
+EN_M_TRAIN_77.txt	3252	3635	Political
+EN_M_TRAIN_77.txt	3639	3959	Economic
+EN_M_TRAIN_78.txt	90	785	Policy_prescription_and_evaluation
+EN_M_TRAIN_78.txt	1164	1383	Health_and_safety
+EN_M_TRAIN_78.txt	1387	2611
+EN_M_TRAIN_78.txt	2615	3009	Economic	Morality	Fairness_and_equality	Security_and_defense	Political
+EN_M_TRAIN_78.txt	3013	3509	Quality_of_life	Public_opinion	Political	External_regulation_and_reputation
+EN_M_TRAIN_79.txt	0	99	Security_and_defense
+EN_M_TRAIN_79.txt	103	683	Public_opinion
+EN_M_TRAIN_79.txt	687	881	Security_and_defense
+EN_M_TRAIN_79.txt	1155	1700	Public_opinion	Political
+EN_M_TRAIN_79.txt	1704	2108	Capacity_and_resources	Security_and_defense
+EN_M_TRAIN_79.txt	2112	2761	Security_and_defense	Health_and_safety
+EN_M_TRAIN_79.txt	2765	3070	Health_and_safety
+EN_M_TRAIN_79.txt	3386	3974	Security_and_defense
+EN_M_TRAIN_79.txt	4344	4636	Economic	Security_and_defense
+EN_M_TRAIN_79.txt	4985	5388
+EN_M_TRAIN_79.txt	5392	5675
+EN_M_TRAIN_79.txt	6151	6715	Health_and_safety
+EN_M_TRAIN_79.txt	6719	6965
+EN_M_TRAIN_79.txt	6969	7444	Economic	Policy_prescription_and_evaluation	Political
+EN_M_TRAIN_8.txt	87	200	Capacity_and_resources	External_regulation_and_reputation
+EN_M_TRAIN_8.txt	204	454	Morality	Public_opinion	External_regulation_and_reputation
+EN_M_TRAIN_8.txt	458	743
+EN_M_TRAIN_8.txt	747	1127	Security_and_defense	Quality_of_life	Political
+EN_M_TRAIN_8.txt	1131	1477	Capacity_and_resources	Policy_prescription_and_evaluation	Health_and_safety
+EN_M_TRAIN_8.txt	1481	1825
+EN_M_TRAIN_8.txt	1829	2140
+EN_M_TRAIN_8.txt	2144	2242	Economic	Morality	Crime_and_punishment	Security_and_defense	Health_and_safety
+EN_M_TRAIN_8.txt	2246	2459	Economic	Capacity_and_resources	Crime_and_punishment	Security_and_defense
+EN_M_TRAIN_8.txt	2675	3057
+EN_M_TRAIN_8.txt	3425	3612
+EN_M_TRAIN_8.txt	3616	3663	Fairness_and_equality	Quality_of_life
+EN_M_TRAIN_8.txt	3919	4143	Health_and_safety	External_regulation_and_reputation
+EN_M_TRAIN_8.txt	4147	4175
+EN_M_TRAIN_8.txt	4179	4250	Security_and_defense	Health_and_safety	Political
+EN_M_TRAIN_8.txt	4254	4708	Quality_of_life
+EN_M_TRAIN_8.txt	4712	4908	Security_and_defense
+EN_M_TRAIN_8.txt	4912	5125	Capacity_and_resources	Security_and_defense
+EN_M_TRAIN_8.txt	5129	5313
+EN_M_TRAIN_8.txt	5317	5573	Political
+EN_M_TRAIN_8.txt	5967	6156
+EN_M_TRAIN_8.txt	6160	6533	Fairness_and_equality
+EN_M_TRAIN_8.txt	6537	6558	Economic	Political
+EN_M_TRAIN_8.txt	6562	6801	Morality	Crime_and_punishment
+EN_M_TRAIN_8.txt	6805	7105	Legality_Constitutionality_and_jurisprudence	Quality_of_life
+EN_M_TRAIN_8.txt	7384	7566	Political
+EN_M_TRAIN_8.txt	7570	7652	Economic	External_regulation_and_reputation
+EN_M_TRAIN_8.txt	7656	7991	Crime_and_punishment
+EN_M_TRAIN_8.txt	7995	8067	Health_and_safety
+EN_M_TRAIN_80.txt	58	478	Morality	Policy_prescription_and_evaluation	Crime_and_punishment	Health_and_safety	Political
+EN_M_TRAIN_80.txt	482	935	Economic	Crime_and_punishment
+EN_M_TRAIN_80.txt	939	1383	Health_and_safety
+EN_M_TRAIN_80.txt	1387	1706	Quality_of_life	Political	External_regulation_and_reputation
+EN_M_TRAIN_80.txt	1710	1972	Morality	Political	External_regulation_and_reputation
+EN_M_TRAIN_80.txt	1976	2340	External_regulation_and_reputation
+EN_M_TRAIN_81.txt	85	449	Policy_prescription_and_evaluation
+EN_M_TRAIN_81.txt	453	799
+EN_M_TRAIN_81.txt	803	1162	Health_and_safety
+EN_M_TRAIN_81.txt	1166	1784	Economic	Political
+EN_M_TRAIN_81.txt	2418	2792	Health_and_safety
+EN_M_TRAIN_82.txt	69	442	Cultural_identity
+EN_M_TRAIN_82.txt	446	800	Crime_and_punishment
+EN_M_TRAIN_82.txt	804	1247	Crime_and_punishment
+EN_M_TRAIN_82.txt	1251	1740	Quality_of_life	Political	External_regulation_and_reputation
+EN_M_TRAIN_83.txt	0	58	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_83.txt	62	665
+EN_M_TRAIN_83.txt	669	1024	Health_and_safety
+EN_M_TRAIN_83.txt	1028	1315	Security_and_defense	Political
+EN_M_TRAIN_83.txt	1319	1632	Fairness_and_equality
+EN_M_TRAIN_83.txt	1636	2085
+EN_M_TRAIN_83.txt	2349	2611	Morality	Policy_prescription_and_evaluation	External_regulation_and_reputation
+EN_M_TRAIN_83.txt	2615	2873
+EN_M_TRAIN_84.txt	90	533	Political
+EN_M_TRAIN_84.txt	537	1427
+EN_M_TRAIN_84.txt	1431	1713
+EN_M_TRAIN_84.txt	1717	1997	External_regulation_and_reputation
+EN_M_TRAIN_85.txt	65	690	Health_and_safety
+EN_M_TRAIN_85.txt	694	1197	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_85.txt	1201	1489	Political
+EN_M_TRAIN_85.txt	1493	1842	Cultural_identity	Political
+EN_M_TRAIN_85.txt	1846	2227	Security_and_defense	Political
+EN_M_TRAIN_85.txt	2231	2594	Economic
+EN_M_TRAIN_85.txt	2598	2952	External_regulation_and_reputation
+EN_M_TRAIN_85.txt	3111	3457	Crime_and_punishment
+EN_M_TRAIN_85.txt	3461	3939	Legality_Constitutionality_and_jurisprudence	Security_and_defense
+EN_M_TRAIN_85.txt	3943	4612
+EN_M_TRAIN_86.txt	70	556	Capacity_and_resources	Cultural_identity	External_regulation_and_reputation
+EN_M_TRAIN_86.txt	560	884	Health_and_safety
+EN_M_TRAIN_86.txt	888	1252	Security_and_defense
+EN_M_TRAIN_86.txt	1256	1554
+EN_M_TRAIN_86.txt	1558	1962	Security_and_defense	Health_and_safety
+EN_M_TRAIN_86.txt	1966	2587	Crime_and_punishment
+EN_M_TRAIN_87.txt	77	687
+EN_M_TRAIN_87.txt	691	1056	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_87.txt	1060	1440	Policy_prescription_and_evaluation	Quality_of_life	External_regulation_and_reputation
+EN_M_TRAIN_87.txt	1444	1903
+EN_M_TRAIN_88.txt	0	89	Crime_and_punishment
+EN_M_TRAIN_88.txt	93	723
+EN_M_TRAIN_89.txt	0	46
+EN_M_TRAIN_89.txt	50	526	Fairness_and_equality	Political
+EN_M_TRAIN_89.txt	530	719	Capacity_and_resources	Morality	Crime_and_punishment
+EN_M_TRAIN_89.txt	1011	1312	Fairness_and_equality	Legality_Constitutionality_and_jurisprudence	External_regulation_and_reputation
+EN_M_TRAIN_89.txt	1316	1590	External_regulation_and_reputation
+EN_M_TRAIN_89.txt	1594	2023	Morality
+EN_M_TRAIN_89.txt	2027	2365	Morality	Policy_prescription_and_evaluation
+EN_M_TRAIN_89.txt	2369	2732	Fairness_and_equality
+EN_M_TRAIN_9.txt	0	93	Quality_of_life	Political
+EN_M_TRAIN_9.txt	97	221	Fairness_and_equality	Crime_and_punishment
+EN_M_TRAIN_9.txt	558	986	Quality_of_life
+EN_M_TRAIN_9.txt	990	1328	Cultural_identity
+EN_M_TRAIN_9.txt	1332	1582	Health_and_safety
+EN_M_TRAIN_9.txt	1586	2003	Fairness_and_equality	Quality_of_life	Political
+EN_M_TRAIN_9.txt	2676	2993	Political
+EN_M_TRAIN_9.txt	3351	3471
+EN_M_TRAIN_9.txt	3757	3896	Political
+EN_M_TRAIN_9.txt	4218	4452
+EN_M_TRAIN_9.txt	4456	4864	Legality_Constitutionality_and_jurisprudence	Security_and_defense
+EN_M_TRAIN_9.txt	5318	5539	Security_and_defense	Political
+EN_M_TRAIN_9.txt	5930	6318	Public_opinion
+EN_M_TRAIN_90.txt	75	439	Economic	Political
+EN_M_TRAIN_90.txt	443	1182	Economic
+EN_M_TRAIN_90.txt	1186	1661	Health_and_safety	Quality_of_life
+EN_M_TRAIN_90.txt	1665	3002	Security_and_defense
+EN_M_TRAIN_90.txt	3006	4084	Capacity_and_resources	Morality	Policy_prescription_and_evaluation
+EN_M_TRAIN_90.txt	4088	5474	Capacity_and_resources	Security_and_defense
+EN_M_TRAIN_90.txt	5478	7137	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_90.txt	7141	8354
+EN_M_TRAIN_90.txt	8358	8969	Security_and_defense
+EN_M_TRAIN_91.txt	95	468	Political
+EN_M_TRAIN_91.txt	472	993	Security_and_defense	Health_and_safety	Public_opinion
+EN_M_TRAIN_91.txt	997	1495
+EN_M_TRAIN_91.txt	1499	1879	Political
+EN_M_TRAIN_91.txt	1883	2177	Economic	Fairness_and_equality	Legality_Constitutionality_and_jurisprudence
+EN_M_TRAIN_91.txt	2181	2379	Quality_of_life
+EN_M_TRAIN_91.txt	2383	2872
+EN_M_TRAIN_91.txt	2876	3290	Quality_of_life
+EN_M_TRAIN_91.txt	3294	3676	Capacity_and_resources	Policy_prescription_and_evaluation	Security_and_defense
+EN_M_TRAIN_92.txt	0	64	Crime_and_punishment	Health_and_safety	Political
+EN_M_TRAIN_92.txt	68	618	Policy_prescription_and_evaluation
+EN_M_TRAIN_92.txt	622	1420	Cultural_identity	Political
+EN_M_TRAIN_92.txt	2158	2447	Security_and_defense
+EN_M_TRAIN_92.txt	2451	2891	Legality_Constitutionality_and_jurisprudence	Public_opinion	Political
+EN_M_TRAIN_92.txt	2895	3547	External_regulation_and_reputation
+EN_M_TRAIN_92.txt	3551	3667	Fairness_and_equality	Policy_prescription_and_evaluation	Cultural_identity
+EN_TRAIL_1.txt	0	66	Fairness_and_equality
+EN_TRAIL_1.txt	70	568	Cultural_identity
+EN_TRAIL_1.txt	574	1303	Health_and_safety
+EN_TRAIL_1.txt	1307	2042	Security_and_defense
+EN_TRAIL_1.txt	2765	3089	Economic	Morality
+EN_TRAIL_2.txt	0	81	Fairness_and_equality	Policy_prescription_and_evaluation
+EN_TRAIL_2.txt	83	313	Morality	Security_and_defense	Health_and_safety
+EN_TRAIL_2.txt	315	698	Crime_and_punishment
+EN_TRAIL_2.txt	700	929
+EN_TRAIL_2.txt	931	1108	Legality_Constitutionality_and_jurisprudence	Security_and_defense	Quality_of_life
+EN_TRAIL_2.txt	1110	1147	Security_and_defense
+EN_TRAIL_2.txt	1149	1371	Capacity_and_resources	Quality_of_life	Political
+EN_TRAIL_2.txt	1373	1501	Legality_Constitutionality_and_jurisprudence	Cultural_identity
+EN_TRAIL_2.txt	1503	1666
+EN_TRAIL_2.txt	1668	1951	Health_and_safety
+EN_TRAIL_2.txt	1953	2047	Security_and_defense
+EN_TRAIL_2.txt	2049	2158	Crime_and_punishment
+EN_TRAIL_2.txt	2187	2513	Public_opinion
+EN_TRAIL_2.txt	2515	2664
+EN_TRAIL_2.txt	2666	2938	Capacity_and_resources	External_regulation_and_reputation
+EN_TRAIL_2.txt	2940	3147	Economic	Cultural_identity
+EN_TRAIL_2.txt	3149	3274	Health_and_safety
+EN_TRAIL_2.txt	3276	3469	Security_and_defense
+EN_TRAIL_2.txt	3471	3805
+EN_TRAIL_2.txt	3824	4060	External_regulation_and_reputation
+EN_TRAIL_2.txt	4062	4343
+EN_TRAIL_2.txt	4345	4541	Fairness_and_equality
+EN_TRAIL_2.txt	4543	4575	Policy_prescription_and_evaluation
+EN_TRAIL_2.txt	4577	4802
+EN_TRAIL_2.txt	4804	4939	Political
+EN_TRAIL_2.txt	4941	5131	Morality
+EN_TRAIL_2.txt	5133	5257
+EN_TRAIL_2.txt	5259	5405
+EN_TRAIL_2.txt	5407	5503	Economic	Crime_and_punishment	Security_and_defense
+EN_TRAIL_3.txt	0	71
+EN_TRAIL_3.txt	73	235	Capacity_and_resources	Legality_Constitutionality_and_jurisprudence	Health_and_safety
+EN_TRAIL_3.txt	237	397	Capacity_and_resources
+EN_TRAIL_3.txt	399	569	Capacity_and_resources	Security_and_defense
+EN_TRAIL_3.txt	596	677	Policy_prescription_and_evaluation	Quality_of_life	External_regulation_and_reputation
+EN_TRAIL_3.txt	679	868
+EN_TRAIL_3.txt	870	1037	Crime_and_punishment	Political
+EN_TRAIL_3.txt	1039	1070	Fairness_and_equality	Cultural_identity
+EN_TRAIL_3.txt	1072	1207	Political
+EN_TRAIL_3.txt	1209	1480	Fairness_and_equality	Security_and_defense	Cultural_identity	Public_opinion
+EN_TRAIL_3.txt	1482	1717	Security_and_defense	Quality_of_life	Public_opinion	Political
+EN_TRAIL_3.txt	1719	1961	Security_and_defense	External_regulation_and_reputation
+EN_TRAIL_3.txt	1963	2110	Economic	Capacity_and_resources	Security_and_defense
+EN_TRAIL_3.txt	2112	2370	Capacity_and_resources	Fairness_and_equality
+EN_TRAIL_3.txt	2372	2505	Morality
+EN_TRAIL_3.txt	2507	2648	Economic	Morality	Crime_and_punishment
+EN_TRAIL_3.txt	2650	2895	Political
+EN_TRAIL_3.txt	2918	3282	Health_and_safety	Quality_of_life
+EN_TRAIL_3.txt	3284	3434	Capacity_and_resources	Crime_and_punishment	Security_and_defense	Quality_of_life
+EN_TRAIL_3.txt	3436	3707
+EN_TRAIL_3.txt	3709	3858	Political
+EN_TRAIL_3.txt	3860	4055	Crime_and_punishment	Quality_of_life
+EN_TRAIL_3.txt	4057	4407	Capacity_and_resources	Morality	Crime_and_punishment	Security_and_defense	Quality_of_life	Political
+EN_TRAIL_3.txt	4409	4590	Economic	Morality	Political
+EN_TRAIL_3.txt	4592	4796	Morality
+EN_TRIAL_4.txt	0	62
+EN_TRIAL_4.txt	64	215
+EN_TRIAL_4.txt	217	474
+EN_TRIAL_4.txt	476	675	Policy_prescription_and_evaluation	Security_and_defense	Quality_of_life
+EN_TRIAL_4.txt	677	968	Capacity_and_resources	Fairness_and_equality	Policy_prescription_and_evaluation	Public_opinion
+EN_TRIAL_4.txt	970	1193	Security_and_defense	Quality_of_life
+EN_TRIAL_4.txt	1195	1390	Capacity_and_resources	Health_and_safety
+EN_TRIAL_4.txt	1392	1659
+EN_TRIAL_4.txt	1661	1888	Crime_and_punishment
+EN_TRIAL_4.txt	1992	2210	Morality
+EN_TRIAL_4.txt	2212	2400	Security_and_defense
+EN_TRIAL_4.txt	2402	2479	Security_and_defense
+EN_TRIAL_4.txt	2509	2684	Fairness_and_equality	Security_and_defense
+EN_TRIAL_4.txt	2686	2818	Policy_prescription_and_evaluation	Political
+EN_TRIAL_4.txt	2820	3096	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation
+EN_TRIAL_4.txt	3128	3328	Security_and_defense
+EN_TRIAL_4.txt	3330	3819	Security_and_defense	External_regulation_and_reputation
+EN_TRIAL_4.txt	3821	4153	Quality_of_life
+EN_TRIAL_4.txt	4155	4225	Capacity_and_resources	Fairness_and_equality	Legality_Constitutionality_and_jurisprudence
+EN_TRIAL_4.txt	4227	4617	Political
+EN_TRIAL_4.txt	4619	4789	Security_and_defense	External_regulation_and_reputation
+EN_TRIAL_4.txt	4791	4887	External_regulation_and_reputation
+EN_TRIAL_4.txt	4889	4973	Security_and_defense
+EN_TRIAL_4.txt	4975	5220	Capacity_and_resources	Cultural_identity	Public_opinion
+EN_TRIAL_4.txt	5222	5266	Morality	Quality_of_life	External_regulation_and_reputation
+EN_TRIAL_4.txt	5268	5407	Legality_Constitutionality_and_jurisprudence
+EN_TRIAL_4.txt	5409	5593	Economic	Policy_prescription_and_evaluation	Health_and_safety
+EN_TRIAL_4.txt	5595	5923	Economic	Security_and_defense	Cultural_identity	External_regulation_and_reputation
+EN_TRIAL_4.txt	5925	6066	Crime_and_punishment	Security_and_defense
+EN_TRIAL_4.txt	6068	6324
+EN_TRIAL_4.txt	6326	6590	Morality	Fairness_and_equality	Public_opinion
+EN_TRIAL_4.txt	6592	6741	Economic	Legality_Constitutionality_and_jurisprudence	Security_and_defense	Health_and_safety	Political
+EN_TRIAL_4.txt	6743	6881	Capacity_and_resources	Morality
+EN_TRIAL_4.txt	6883	7027	Political
+EN_TRIAL_4.txt	7029	7342	Capacity_and_resources	Health_and_safety
+EN_TRIAL_5.txt	0	64	Economic
+EN_TRIAL_5.txt	66	259	Security_and_defense	Political
+EN_TRIAL_5.txt	261	504	External_regulation_and_reputation
+EN_TRIAL_5.txt	506	594	Policy_prescription_and_evaluation	Security_and_defense
+EN_TRIAL_5.txt	596	870	Security_and_defense	Quality_of_life
+EN_TRIAL_5.txt	872	1118	Fairness_and_equality
+EN_TRIAL_5.txt	1120	1148	Crime_and_punishment	External_regulation_and_reputation
+EN_TRIAL_5.txt	1150	1368	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Cultural_identity	Political	External_regulation_and_reputation
+EN_TRIAL_5.txt	1370	1586	Political
+EN_TRIAL_5.txt	1588	1871	Health_and_safety
+EN_TRIAL_5.txt	1873	2077	Morality	Quality_of_life
+EN_TEST_doc_1.txt	511	1110	Fairness_and_equality	Policy_prescription_and_evaluation
+EN_TEST_doc_1.txt	2329	3091	Crime_and_punishment	Security_and_defense
+EN_TEST_doc_1.txt	3093	3474	Security_and_defense	Political	External_regulation_and_reputation
+EN_TEST_doc_1.txt	3841	3975	Quality_of_life	Political	External_regulation_and_reputation
+EN_TEST_doc_10.txt	0	51	Capacity_and_resources
+EN_TEST_doc_11.txt	83	328	Health_and_safety	External_regulation_and_reputation
+EN_TEST_doc_11.txt	695	1043	Political
+EN_TEST_doc_11.txt	2505	3003
+EN_TEST_doc_11.txt	3601	4049
+EN_TEST_doc_12.txt	271	826
+EN_TEST_doc_12.txt	1977	2156	Economic	Policy_prescription_and_evaluation	Political
+EN_TEST_doc_12.txt	2214	2624
+EN_TEST_doc_13.txt	0	38	Public_opinion	Political
+EN_TEST_doc_13.txt	40	322	Fairness_and_equality	Health_and_safety
+EN_TEST_doc_13.txt	2367	2594	Economic
+EN_TEST_doc_14.txt	54	205
+EN_TEST_doc_14.txt	207	435	Morality	External_regulation_and_reputation
+EN_TEST_doc_14.txt	437	693	Morality	Crime_and_punishment
+EN_TEST_doc_14.txt	831	1033
+EN_TEST_doc_14.txt	1682	1851	Security_and_defense
+EN_TEST_doc_14.txt	2237	2436	Economic
+EN_TEST_doc_14.txt	2595	2871	Capacity_and_resources
+EN_TEST_doc_14.txt	3173	3411	Health_and_safety
+EN_TEST_doc_15.txt	80	242	Policy_prescription_and_evaluation
+EN_TEST_doc_15.txt	1064	1274	External_regulation_and_reputation
+EN_TEST_doc_15.txt	1553	1795	Public_opinion
+EN_TEST_doc_16.txt	0	73
+EN_TEST_doc_16.txt	412	615	Capacity_and_resources
+EN_TEST_doc_16.txt	2613	2768	Morality
+EN_TEST_doc_16.txt	2770	3016	Policy_prescription_and_evaluation	Quality_of_life	Political
+EN_TEST_doc_16.txt	3018	3144	Quality_of_life	Political
+EN_TEST_doc_16.txt	3301	3502	Security_and_defense
+EN_TEST_doc_16.txt	3755	3811	Capacity_and_resources	Quality_of_life
+EN_TEST_doc_17.txt	0	74	Security_and_defense	Health_and_safety	Political
+EN_TEST_doc_17.txt	583	983	Quality_of_life
+EN_TEST_doc_17.txt	1279	1835
+EN_TEST_doc_18.txt	0	30	Policy_prescription_and_evaluation	External_regulation_and_reputation
+EN_TEST_doc_18.txt	1060	1429	Legality_Constitutionality_and_jurisprudence	Health_and_safety
+EN_TEST_doc_19.txt	191	331
+EN_TEST_doc_19.txt	335	535	Health_and_safety	Political
+EN_TEST_doc_19.txt	1025	1278	Capacity_and_resources	External_regulation_and_reputation
+EN_TEST_doc_19.txt	2800	3006	External_regulation_and_reputation
+EN_TEST_doc_2.txt	0	72	Quality_of_life
+EN_TEST_doc_2.txt	544	819
+EN_TEST_doc_2.txt	823	1218	Security_and_defense	Health_and_safety
+EN_TEST_doc_2.txt	2103	2431	Cultural_identity
+EN_TEST_doc_2.txt	2698	2998	Fairness_and_equality	Policy_prescription_and_evaluation
+EN_TEST_doc_2.txt	6214	6495
+EN_TEST_doc_2.txt	6893	7181	Security_and_defense
+EN_TEST_doc_20.txt	0	79	Morality	Fairness_and_equality	Security_and_defense	Political	External_regulation_and_reputation
+EN_TEST_doc_20.txt	83	332	Health_and_safety
+EN_TEST_doc_20.txt	1103	1832	Policy_prescription_and_evaluation	Cultural_identity
+EN_TEST_doc_21.txt	513	977	Crime_and_punishment
+EN_TEST_doc_21.txt	979	1380	Health_and_safety	Quality_of_life
+EN_TEST_doc_21.txt	1382	1544	Health_and_safety	Political
+EN_TEST_doc_21.txt	2283	2969
+EN_TEST_doc_21.txt	3628	4138	Crime_and_punishment	Security_and_defense	Political	External_regulation_and_reputation
+EN_TEST_doc_21.txt	4140	4506	Economic	Capacity_and_resources	Legality_Constitutionality_and_jurisprudence	Security_and_defense
+EN_TEST_doc_21.txt	6965	7429	Economic
+EN_TEST_doc_21.txt	7431	8111
+EN_TEST_doc_21.txt	8113	8770	Security_and_defense	Political
+EN_TEST_doc_21.txt	8988	9289	Security_and_defense	Quality_of_life	Political
+EN_TEST_doc_22.txt	0	64	Morality	Security_and_defense
+EN_TEST_doc_22.txt	68	210
+EN_TEST_doc_22.txt	430	749	Morality	Policy_prescription_and_evaluation	Crime_and_punishment	Public_opinion
+EN_TEST_doc_22.txt	1066	1481	Quality_of_life	External_regulation_and_reputation
+EN_TEST_doc_22.txt	1485	1954	Capacity_and_resources	Security_and_defense	Cultural_identity
+EN_TEST_doc_22.txt	1958	2636	Security_and_defense
+EN_TEST_doc_22.txt	2640	3219	Policy_prescription_and_evaluation	Crime_and_punishment	Security_and_defense	Quality_of_life	Political
+EN_TEST_doc_22.txt	3455	3923
+EN_TEST_doc_22.txt	4197	4740	Political
+EN_TEST_doc_22.txt	5001	5478	Security_and_defense
+EN_TEST_doc_23.txt	0	86	Economic	Security_and_defense	Quality_of_life
+EN_TEST_doc_23.txt	994	1335	Security_and_defense	Political
+EN_TEST_doc_23.txt	1337	1507	Crime_and_punishment	Security_and_defense	Quality_of_life
+EN_TEST_doc_24.txt	0	55	Economic	Morality
+EN_TEST_doc_24.txt	57	651	Security_and_defense
+EN_TEST_doc_24.txt	2534	3306
+EN_TEST_doc_24.txt	3308	3963
+EN_TEST_doc_24.txt	4570	5214
+EN_TEST_doc_25.txt	353	436	Fairness_and_equality
+EN_TEST_doc_25.txt	2698	2892	Legality_Constitutionality_and_jurisprudence	Quality_of_life	Political
+EN_TEST_doc_26.txt	146	289	Security_and_defense
+EN_TEST_doc_26.txt	562	844
+EN_TEST_doc_26.txt	848	974	Quality_of_life
+EN_TEST_doc_26.txt	2945	3102
+EN_TEST_doc_27.txt	200	563	Capacity_and_resources	Morality	Policy_prescription_and_evaluation	Crime_and_punishment	Security_and_defense
+EN_TEST_doc_27.txt	983	1290	Legality_Constitutionality_and_jurisprudence	Health_and_safety
+EN_TEST_doc_27.txt	1292	1937	Capacity_and_resources	Security_and_defense	Health_and_safety	Political
+EN_TEST_doc_28.txt	0	86
+EN_TEST_doc_28.txt	216	466
+EN_TEST_doc_28.txt	871	1105	Policy_prescription_and_evaluation
+EN_TEST_doc_28.txt	1109	1268
+EN_TEST_doc_28.txt	1272	1537	Security_and_defense
+EN_TEST_doc_28.txt	1953	2468	External_regulation_and_reputation
+EN_TEST_doc_28.txt	2910	3286	Policy_prescription_and_evaluation	Security_and_defense
+EN_TEST_doc_28.txt	3290	3601	Capacity_and_resources	Quality_of_life
+EN_TEST_doc_28.txt	4119	4437	Legality_Constitutionality_and_jurisprudence	External_regulation_and_reputation
+EN_TEST_doc_29.txt	0	119	Security_and_defense	Quality_of_life
+EN_TEST_doc_29.txt	123	317	Quality_of_life	Political
+EN_TEST_doc_29.txt	321	698	Security_and_defense
+EN_TEST_doc_29.txt	702	946	Policy_prescription_and_evaluation	Quality_of_life
+EN_TEST_doc_29.txt	950	1190	Cultural_identity	Political
+EN_TEST_doc_29.txt	2279	2646	Public_opinion	Political
+EN_TEST_doc_3.txt	0	80	Capacity_and_resources
+EN_TEST_doc_3.txt	2902	3165	Health_and_safety	Political
+EN_TEST_doc_3.txt	3167	3323	Fairness_and_equality	Policy_prescription_and_evaluation
+EN_TEST_doc_3.txt	4597	4964
+EN_TEST_doc_30.txt	57	709	Policy_prescription_and_evaluation	Quality_of_life
+EN_TEST_doc_30.txt	1440	2087
+EN_TEST_doc_30.txt	2089	2700	Policy_prescription_and_evaluation
+EN_TEST_doc_30.txt	2702	3314	Economic	Morality	Health_and_safety
+EN_TEST_doc_30.txt	3316	3990	Fairness_and_equality
+EN_TEST_doc_31.txt	456	631
+EN_TEST_doc_31.txt	894	1076	Capacity_and_resources	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation
+EN_TEST_doc_32.txt	569	1009	Crime_and_punishment
+EN_TEST_doc_32.txt	1011	1291	Morality
+EN_TEST_doc_33.txt	75	304	Policy_prescription_and_evaluation	Political
+EN_TEST_doc_33.txt	308	639	Economic	Public_opinion
+EN_TEST_doc_33.txt	2018	2282
+EN_TEST_doc_33.txt	2526	2778	Crime_and_punishment	Political
+EN_TEST_doc_34.txt	0	25	Policy_prescription_and_evaluation	Quality_of_life	Political
+EN_TEST_doc_34.txt	64	183	Policy_prescription_and_evaluation	Quality_of_life	Political
+EN_TEST_doc_34.txt	185	418	Security_and_defense
+EN_TEST_doc_34.txt	686	1126	Capacity_and_resources
+EN_TEST_doc_34.txt	1128	1478	Political
+EN_TEST_doc_34.txt	1760	2141	Capacity_and_resources
+EN_TEST_doc_34.txt	2143	2349
+EN_TEST_doc_34.txt	2502	2875	Fairness_and_equality	Crime_and_punishment
+EN_TEST_doc_34.txt	2877	3060
+EN_TEST_doc_34.txt	3062	3419	Economic	Health_and_safety	Quality_of_life	Cultural_identity
+EN_TEST_doc_34.txt	7044	7339	Security_and_defense
+EN_TEST_doc_34.txt	7650	7928
+EN_TEST_doc_34.txt	8152	8351	Political
+EN_TEST_doc_35.txt	43	685	Cultural_identity	Political
+EN_TEST_doc_35.txt	687	1240	Capacity_and_resources	Public_opinion
+EN_TEST_doc_35.txt	1547	2197	Morality	Health_and_safety
+EN_TEST_doc_35.txt	4674	5187
+EN_TEST_doc_35.txt	5189	5394	Health_and_safety	Political	External_regulation_and_reputation
+EN_TEST_doc_36.txt	0	73	Political
+EN_TEST_doc_36.txt	77	186	Policy_prescription_and_evaluation	Quality_of_life
+EN_TEST_doc_36.txt	190	506	Morality
+EN_TEST_doc_36.txt	510	946
+EN_TEST_doc_36.txt	1226	1422
+EN_TEST_doc_36.txt	3884	3976	Fairness_and_equality	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Political
+EN_TEST_doc_37.txt	0	70	Economic	Security_and_defense
+EN_TEST_doc_37.txt	1251	1905	Capacity_and_resources	Fairness_and_equality	Legality_Constitutionality_and_jurisprudence
+EN_TEST_doc_37.txt	3107	3472
+EN_TEST_doc_38.txt	0	115
+EN_TEST_doc_38.txt	332	717	Security_and_defense
+EN_TEST_doc_38.txt	719	963	Political
+EN_TEST_doc_38.txt	965	1173	Security_and_defense	Political
+EN_TEST_doc_38.txt	1175	1385	Economic	Security_and_defense	Health_and_safety
+EN_TEST_doc_38.txt	2997	3286	Morality	Fairness_and_equality	Political	External_regulation_and_reputation
+EN_TEST_doc_38.txt	3288	3436	Health_and_safety	Quality_of_life
+EN_TEST_doc_38.txt	3982	4331	Health_and_safety
+EN_TEST_doc_38.txt	4660	4885	Capacity_and_resources
+EN_TEST_doc_38.txt	5191	5477	Crime_and_punishment
+EN_TEST_doc_38.txt	5479	5699	Fairness_and_equality	Security_and_defense
+EN_TEST_doc_39.txt	0	79	Economic	Crime_and_punishment	Health_and_safety
+EN_TEST_doc_39.txt	446	1113	Cultural_identity
+EN_TEST_doc_4.txt	171	432	Capacity_and_resources
+EN_TEST_doc_4.txt	434	701	Economic	Morality
+EN_TEST_doc_4.txt	3590	3746	Economic	Fairness_and_equality
+EN_TEST_doc_4.txt	4591	4729	Security_and_defense
+EN_TEST_doc_4.txt	5140	5360	Security_and_defense	External_regulation_and_reputation
+EN_TEST_doc_4.txt	5728	5996	Public_opinion
+EN_TEST_doc_4.txt	5998	6230	Security_and_defense
+EN_TEST_doc_4.txt	7047	7256	Security_and_defense
+EN_TEST_doc_40.txt	0	86	Security_and_defense
+EN_TEST_doc_40.txt	714	1263	Policy_prescription_and_evaluation
+EN_TEST_doc_41.txt	50	463	Security_and_defense	External_regulation_and_reputation
+EN_TEST_doc_41.txt	465	795	Public_opinion
+EN_TEST_doc_42.txt	0	48	Fairness_and_equality
+EN_TEST_doc_42.txt	50	149	Security_and_defense	Health_and_safety
+EN_TEST_doc_42.txt	428	1166	Morality	External_regulation_and_reputation
+EN_TEST_doc_43.txt	0	83	Economic	Capacity_and_resources	Legality_Constitutionality_and_jurisprudence	Health_and_safety	Quality_of_life
+EN_TEST_doc_43.txt	85	242	Political
+EN_TEST_doc_43.txt	1084	1221	Policy_prescription_and_evaluation	Security_and_defense
+EN_TEST_doc_43.txt	1223	1385	Policy_prescription_and_evaluation
+EN_TEST_doc_43.txt	2187	2362
+EN_TEST_doc_44.txt	79	433	Policy_prescription_and_evaluation	Political	External_regulation_and_reputation
+EN_TEST_doc_44.txt	1459	1882	Public_opinion
+EN_TEST_doc_44.txt	2726	3282	Quality_of_life
+EN_TEST_doc_45.txt	0	135	Policy_prescription_and_evaluation
+EN_TEST_doc_45.txt	137	308
+EN_TEST_doc_45.txt	467	595
+EN_TEST_doc_45.txt	1457	1636	Economic	External_regulation_and_reputation
+EN_TEST_doc_45.txt	2227	2513	Economic	External_regulation_and_reputation
+EN_TEST_doc_45.txt	3064	3247	Capacity_and_resources	Security_and_defense	Political
+EN_TEST_doc_45.txt	3379	3546	Security_and_defense
+EN_TEST_doc_46.txt	0	83	Policy_prescription_and_evaluation
+EN_TEST_doc_46.txt	236	581	Security_and_defense	Health_and_safety
+EN_TEST_doc_46.txt	693	887	Economic
+EN_TEST_doc_46.txt	2579	2682	Capacity_and_resources	Political
+EN_TEST_doc_46.txt	3922	4072	Economic
+EN_TEST_doc_47.txt	76	317
+EN_TEST_doc_47.txt	841	1468
+EN_TEST_doc_47.txt	2083	2483	Economic	Legality_Constitutionality_and_jurisprudence	Political
+EN_TEST_doc_48.txt	62	403	Capacity_and_resources	Health_and_safety
+EN_TEST_doc_48.txt	1185	1586	Health_and_safety	External_regulation_and_reputation
+EN_TEST_doc_48.txt	1588	2107	Political
+EN_TEST_doc_48.txt	2109	2490
+EN_TEST_doc_49.txt	38	647	Fairness_and_equality	Legality_Constitutionality_and_jurisprudence	Security_and_defense	External_regulation_and_reputation
+EN_TEST_doc_49.txt	651	1216
+EN_TEST_doc_49.txt	1220	1931	Health_and_safety
+EN_TEST_doc_5.txt	0	176	Morality	Health_and_safety
+EN_TEST_doc_5.txt	494	860	Legality_Constitutionality_and_jurisprudence	Security_and_defense
+EN_TEST_doc_5.txt	1228	1361	Crime_and_punishment	Security_and_defense	Quality_of_life
+EN_TEST_doc_5.txt	1365	2062	Quality_of_life
+EN_TEST_doc_5.txt	2066	2540	Economic	Security_and_defense
+EN_TEST_doc_5.txt	3072	3432	Capacity_and_resources	Health_and_safety
+EN_TEST_doc_5.txt	3909	4273	Security_and_defense	Public_opinion
+EN_TEST_doc_50.txt	0	65	Policy_prescription_and_evaluation
+EN_TEST_doc_50.txt	374	786	Quality_of_life
+EN_TEST_doc_51.txt	80	339	Crime_and_punishment	Security_and_defense
+EN_TEST_doc_51.txt	558	748	Legality_Constitutionality_and_jurisprudence	Policy_prescription_and_evaluation	Health_and_safety
+EN_TEST_doc_51.txt	1519	1703	Capacity_and_resources	Fairness_and_equality
+EN_TEST_doc_52.txt	0	61	Health_and_safety
+EN_TEST_doc_52.txt	1038	1238	Legality_Constitutionality_and_jurisprudence	Political
+EN_TEST_doc_52.txt	1812	2046	Quality_of_life	Political
+EN_TEST_doc_52.txt	2380	2756
+EN_TEST_doc_52.txt	2760	2991	Capacity_and_resources
+EN_TEST_doc_52.txt	2995	3193	Quality_of_life
+EN_TEST_doc_52.txt	3643	3846	Capacity_and_resources	Morality
+EN_TEST_doc_52.txt	3850	4085
+EN_TEST_doc_53.txt	49	419
+EN_TEST_doc_53.txt	907	1064	Fairness_and_equality	Quality_of_life	Cultural_identity
+EN_TEST_doc_54.txt	0	70
+EN_TEST_doc_54.txt	72	320	Quality_of_life
+EN_TEST_doc_54.txt	542	875	Quality_of_life
+EN_TEST_doc_54.txt	877	1074	Policy_prescription_and_evaluation	Political
+EN_TEST_doc_54.txt	1076	1460	Political
+EN_TEST_doc_54.txt	1462	1662	Capacity_and_resources
+EN_TEST_doc_6.txt	67	374	Legality_Constitutionality_and_jurisprudence
+EN_TEST_doc_6.txt	815	1581	Policy_prescription_and_evaluation
+EN_TEST_doc_6.txt	1947	2685	Economic	Quality_of_life
+EN_TEST_doc_6.txt	2687	3432	Political
+EN_TEST_doc_6.txt	5328	6105	Security_and_defense	Health_and_safety
+EN_TEST_doc_7.txt	69	231	Policy_prescription_and_evaluation	Security_and_defense
+EN_TEST_doc_7.txt	476	566	Policy_prescription_and_evaluation
+EN_TEST_doc_8.txt	0	45	Legality_Constitutionality_and_jurisprudence	Quality_of_life	External_regulation_and_reputation
+EN_TEST_doc_8.txt	47	301	Economic	Capacity_and_resources	Morality	Health_and_safety
+EN_TEST_doc_8.txt	2747	3353	Economic	Capacity_and_resources	Health_and_safety
+EN_TEST_doc_8.txt	3355	3787	Capacity_and_resources	Quality_of_life
+EN_TEST_doc_9.txt	0	67
+EN_TEST_doc_9.txt	69	236	Public_opinion
+EN_TEST_doc_9.txt	305	779	Quality_of_life
+EN_TEST_doc_9.txt	912	1093	Morality	Security_and_defense	Quality_of_life	Political
+EN_TEST_doc_9.txt	1095	1438
+EN_TEST_doc_9.txt	1620	1931	Health_and_safety
+EN_TEST_doc_9.txt	1933	2298	Health_and_safety
