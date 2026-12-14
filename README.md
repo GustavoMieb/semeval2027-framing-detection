@@ -1,108 +1,108 @@
-# Detección de encuadres en noticias — SemEval 2027 Task 9 (Subtask 1, inglés)
+# News Framing Detection — SemEval 2027 Task 9 (Subtask 1, English)
 
-Clasificación **multietiqueta a nivel de párrafo** de 14 encuadres (*framing*) en noticias en inglés. El proyecto
-compara estrategias **clásicas e interpretables** (TF-IDF y un léxico de encuadres por log-momios) con el uso de
-**datos anotados en otros idiomas** (transferencia translingüe con embeddings multilingües), y entrega un modelo
-reutilizable. Todos los métodos comparten el mismo clasificador (regresión logística, una por encuadre) y el mismo
-protocolo de validación por noticia, de modo que las diferencias que se miden se deben a la **representación** del
-texto, no al clasificador.
+Paragraph-level **multi-label classification** of 14 framing dimensions in English news. The project compares
+**classical, interpretable** approaches (TF-IDF and a log-odds framing lexicon) against the use of **annotated data
+in other languages** (cross-lingual transfer with multilingual embeddings), and ships a reusable model. Every method
+shares the same classifier (one logistic regression per frame) and the same by-news validation protocol, so the
+measured differences come from the **text representation**, not from the classifier.
 
-Proyecto final de Procesamiento de Lenguaje Natural — Licenciatura en Ciencia de Datos, IIMAS, UNAM.
-Equipo **SinGPU**: Gustavo Mier Basilio · Denzel Gael Cruz Prieto · Ashley Yael López Espinoza.
+Final project for Natural Language Processing — B.Sc. in Data Science, IIMAS, UNAM.
+Team **SinGPU**: Gustavo Mier Basilio · Denzel Gael Cruz Prieto · Ashley Yael López Espinoza.
 
-## Pregunta de investigación
-¿Qué ayuda más a reconocer el encuadre con un corpus pequeño (1288 párrafos en inglés): una **señal léxica
-interpretable** o **incorporar datos anotados en otros idiomas**? La comparación principal usa e5 multilingüe +
-regresión logística, entrenando con *inglés* frente a *inglés + datos multilingües*, y evaluando **siempre solo en
-inglés**: si el inglés mejora, es porque los otros idiomas transfieren.
+## Research question
+With a small corpus (1288 English paragraphs), what helps more to recognize framing: an **interpretable lexical
+signal**, or **adding annotated data in other languages**? The main comparison uses multilingual e5 + logistic
+regression, training on *English* vs. *English + multilingual data*, and **always evaluating on English only**: if
+English improves, it is because the other languages transfer.
 
-## Resultados principales
-Micro-F1 fuera de pliegue, configuración A (1288 párrafos, incluye los que no llevan encuadre — evaluación oficial):
+## Main results
+Out-of-fold micro-F1, configuration A (1288 paragraphs, including those with no frame — the official setting):
 
-| Representación | micro-F1 |
+| Representation | micro-F1 |
 |---|---|
-| Piso trivial | 0.17 |
-| TF-IDF + regresión logística (referencia) | 0.295 |
-| Léxico de encuadres (14 rasgos interpretables) | 0.272 |
-| Embeddings congelados (bge + mpnet) | 0.345 |
-| e5 multilingüe, solo inglés | 0.350 |
-| **e5 multilingüe, inglés + otros idiomas** | **0.384** |
+| Trivial floor | 0.17 |
+| TF-IDF + logistic regression (reference) | 0.295 |
+| Framing lexicon (14 interpretable features) | 0.272 |
+| Frozen embeddings (bge + mpnet) | 0.345 |
+| Multilingual e5, English only | 0.350 |
+| **Multilingual e5, English + other languages** | **0.384** |
 
-La mejora por datos multilingües (**+0.034**) es la única **estadísticamente firme**: prueba pareada por noticia,
-IC95% [0.017, 0.051], presente en los 5/5 pliegues, y se sostiene tras controlar traducciones casi duplicadas.
-El detalle, el análisis por etiqueta y el de errores están en el reporte (`reporte/reporte.pdf`).
+The gain from multilingual data (**+0.034**) is the only **statistically firm** one: paired test by news,
+95% CI [0.017, 0.051], present in 5/5 folds, and it holds after controlling for near-duplicate translations.
+The full breakdown, per-label scores and error analysis are in the report (`reporte/reporte.pdf`).
 
-## Aporte
-Un **léxico de encuadres por log-momios con prior de Dirichlet** (Monroe, Colaresi & Quinn, 2008): para cada encuadre
-estima qué palabras lo caracterizan y resume cada párrafo en **14 rasgos interpretables**. Casi iguala a TF-IDF (miles
-de rasgos) con mil veces menos dimensiones, mejora las etiquetas raras y es una *caja de cristal*: para cada predicción
-puede leerse qué palabras la empujaron hacia cada encuadre.
+## Contribution
+A **framing lexicon via log-odds with a Dirichlet prior** (Monroe, Colaresi & Quinn, 2008): for each frame it
+estimates the words that characterize it and summarizes every paragraph into **14 interpretable features**. It nearly
+matches TF-IDF (thousands of features) with a thousand times fewer dimensions, improves the rare labels, and is a
+*glass box*: for each prediction you can read which words pushed it toward each frame.
 
-## Requisitos
-- Python 3.13. Dependencias:
+## Requirements
+- Python 3.13. Dependencies:
   ```
   pip install numpy pandas scikit-learn scipy matplotlib joblib
-  pip install sentence-transformers torch        # embeddings y modelo e5
-  pip install langdetect                          # solo para la revisión de datos
+  pip install sentence-transformers torch        # embeddings and the e5 model
+  pip install langdetect                          # only for the data review
   ```
-- No se necesita GPU para los resultados principales (los embeddings se calculan en CPU, unos minutos).
-- Para compilar el reporte y la presentación: una distribución de LaTeX (p. ej. MiKTeX) con `latexmk`.
+- No GPU is needed for the main results (embeddings run on CPU in a few minutes).
+- To build the report and the slides: a LaTeX distribution (e.g. MiKTeX) with `latexmk`.
 
-## Datos (no incluidos)
-El corpus es de la competencia y **no se redistribuye**. Este repositorio contiene solo código, resultados agregados
-(métricas, predicciones por párrafo y figuras) y los documentos del proyecto; **no incluye el texto del corpus ni los
-embeddings**. Para reproducir desde cero hay que colocar los datos oficiales en `datos_oficiales/` (y la versión
-revisada del 2º lote en `datos_revisados/`) con la estructura que espera `src/cargador.py`.
+## Data (not included)
+The corpus belongs to the shared task and is **not redistributed**. This repository contains only code, aggregate
+results (metrics, per-paragraph predictions and figures) and the project documents; it does **not** include the
+corpus text or the embeddings. To reproduce from scratch, place the official data under `datos_oficiales/` (and the
+revised 2nd batch under `datos_revisados/`) with the layout expected by `src/cargador.py`.
 
-## Cómo reproducir (orden)
-Ejecutar desde la raíz del proyecto:
+## How to reproduce (order)
+Run from the project root:
 ```
-python src/cargador.py              # verifica la carga del corpus (1288 párrafos)
-python src/validacion.py            # escribe resultados/folds.csv (pliegues por noticia)
-python src/embeddings_local.py      # bge-base y mpnet (inglés)
-python src/embeddings_multi.py e5-base   # e5 multilingüe (inglés y extras)
-python src/tfidf_cv.py              # referencia TF-IDF
-python src/lexico_encuadres.py      # léxico de encuadres (interpretación)
-python src/lexico_cv.py             # léxico como rasgos
-python src/emb_cv.py                # embeddings congelados
-python src/multi_cv.py e5-base 1.0  # datos multilingües (--excluir_solapados para el control)
-python src/comparacion_pareada.py <oof_base.csv> <oof_nuevo.csv>   # prueba pareada
-python src/figuras.py               # figuras del reporte y la presentación
-python src/entrenar_final.py        # entrena y guarda modelo_final/
+python src/cargador.py              # checks the corpus load (1288 paragraphs)
+python src/validacion.py            # writes resultados/folds.csv (by-news folds)
+python src/embeddings_local.py      # bge-base and mpnet (English)
+python src/embeddings_multi.py e5-base   # multilingual e5 (English and extras)
+python src/tfidf_cv.py              # TF-IDF reference
+python src/lexico_encuadres.py      # framing lexicon (interpretation)
+python src/lexico_cv.py             # lexicon as features
+python src/emb_cv.py                # frozen embeddings
+python src/multi_cv.py e5-base 1.0  # multilingual data (--excluir_solapados for the control)
+python src/comparacion_pareada.py <oof_base.csv> <oof_nuevo.csv>   # paired test
+python src/figuras.py               # figures for the report and the slides
+python src/entrenar_final.py        # trains and saves modelo_final/
 ```
 
-## Predicción con el modelo final
-Tras `python src/entrenar_final.py`:
+## Prediction with the final model
+After `python src/entrenar_final.py`:
 ```
 python predecir.py "A court ruled the detention law unconstitutional after prosecutors filed charges."
-python predecir.py --clasico "The sanctions will cost the economy billions and hit trade."   # modelo interpretable
-python predecir.py --probas "..."                                                            # probabilidad por encuadre
+python predecir.py --clasico "The sanctions will cost the economy billions and hit trade."   # interpretable model
+python predecir.py --probas "..."                                                            # probability per frame
 ```
-Devuelve los encuadres predichos (o «ninguno / None»). El modelo por defecto es el mejor (e5 multilingüe); `--clasico`
-usa el modelo TF-IDF interpretable y muestra palabras típicas de cada encuadre. No reentrena: carga `modelo_final/`.
+Returns the predicted frames (or "none / None"). The default model is the best one (multilingual e5); `--clasico`
+uses the interpretable TF-IDF model and shows typical words per frame. It does not retrain: it loads `modelo_final/`.
 
-## Cuadernos (`notebooks/`)
-Leen resultados guardados y no reentrenan. Orden narrativo:
-- `01_exploracion_datos` — qué son los datos (offsets, vacíos) y exploración del corpus.
-- `02_validacion_referencia_lexico` — pliegues por noticia y scorer, referencia TF-IDF y léxico de encuadres.
-- `03_embeddings_y_multilingue` — embeddings congelados, datos multilingües y prueba pareada.
-- `04_errores_y_modelo_final` — análisis de errores y modelo final reutilizable.
+## Notebooks (`notebooks/`)
+They read saved results and do not retrain. Narrative order:
+- `01_exploracion_datos` — what the data is (offsets, empties) and corpus exploration.
+- `02_validacion_referencia_lexico` — by-news folds and scorer, TF-IDF reference and framing lexicon.
+- `03_embeddings_y_multilingue` — frozen embeddings, multilingual data and the paired test.
+- `04_errores_y_modelo_final` — error analysis and the reusable final model.
 
-Se ejecutan con `jupyter nbconvert --execute`.
+Run them with `jupyter nbconvert --execute`.
 
-## Estructura
+## Layout
 ```
-src/            scripts (carga, validación, modelos, léxico, figuras, entrenamiento final)
-notebooks/      cuadernos narrativos 01–04 (leen resultados guardados)
-resultados/     métricas, predicciones OOF y figuras (sin texto del corpus)
-modelo_final/   modelos guardados (joblib) + metadata.json
-reporte/        reporte.tex y reporte.pdf (formato ACL; acl.sty incluido)
-presentacion/   presentacion.tex y presentacion.pdf
-predecir.py     predictor de consola
+src/            scripts (loading, validation, models, lexicon, figures, final training)
+notebooks/      narrative notebooks 01–04 (read saved results)
+resultados/     metrics, OOF predictions and figures (no corpus text)
+modelo_final/   saved models (joblib) + metadata.json
+reporte/        reporte.tex and reporte.pdf (ACL format; acl.sty included)
+presentacion/   presentacion.tex and presentacion.pdf
+predecir.py     console predictor
 ```
 
-## Notas
-- Comparación homogénea: mismo clasificador (regresión logística *one-vs-rest*, `class_weight="balanced"`) y misma
-  validación cruzada de 5 pliegues **por noticia** (sin fuga entre párrafos de una misma noticia). Métrica principal
-  micro-F1, complementaria macro-F1, con `None` como clase (scorer oficial de la tarea).
-- Semillas fijas (partición 1196, equipo 2718).
+## Notes
+- Homogeneous comparison: same classifier (one-vs-rest logistic regression, `class_weight="balanced"`) and the same
+  5-fold cross-validation **by news** (no leakage between paragraphs of the same article). Primary metric micro-F1,
+  complementary macro-F1, with `None` as a class (the task's official scorer).
+- Fixed seeds (split 1196, team 2718).
+- The report, the slides and the code comments are written in Spanish; the news corpus is in English.
